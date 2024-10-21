@@ -126,38 +126,82 @@ class _MyHomePageState extends State<MyHomePage> {
         ),
 
     // Recipes Page:
-    const SingleChildScrollView(
+    SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.all(16.0),
-          child: Column(
-            children: [
-              Padding(
-                padding: EdgeInsets.all(16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // To add: Instead of SizedBox(height: 80), here we would add the search bar
-                    SizedBox(height: 80),
-                    Text(
-                      "Recipe 1"
+          padding: const EdgeInsets.all(16.0),
+            child: Column(
+              children: [
+                // +++Add search bar here
+                Container(
+                  padding: const EdgeInsets.all(24.0),
+                  decoration: BoxDecoration(
+                    color: Colors.green[100],
+                    border: Border.all(color: Colors.black, width: 4),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Row(
+                    children: [
+                      Text(
+                        'Recipe 1'
+                      ),
+                      // +++Add fav button here
+                    ],
+                  ),
                 ),
-                SizedBox(height: 10),
-                Text(
-                  "Recipe 2"
+                Container(
+                  padding: const EdgeInsets.all(24.0),
+                  decoration: BoxDecoration(
+                    color: Colors.green[100],
+                    border: Border.all(color: Colors.black, width: 4),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Row(
+                    children: [
+                      Text(
+                          'Recipe 2'
+                      ),
+                      // +++Add fav button here
+                    ],
+                  ),
                 ),
-                SizedBox(height: 10),
-                Text(
-                    "Recipe 3"
-                )
+                Container(
+                  padding: const EdgeInsets.all(24.0),
+                  decoration: BoxDecoration(
+                    color: Colors.green[100],
+                    border: Border.all(color: Colors.black, width: 4),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Row(
+                    children: [
+                      Text(
+                          'Recipe 3'
+                      ),
+                      // +++Add fav button here
+                    ],
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.all(24.0),
+                  decoration: BoxDecoration(
+                    color: Colors.green[100],
+                    border: Border.all(color: Colors.black, width: 4),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Row(
+                    children: [
+                      Text(
+                          'Recipe 4'
+                      ),
+                      // +++Add fav button here
+                    ],
+                  ),
+                ),
               ],
             ),
-          ),
-        ],
-      ),
-    ),
+        ),
   ),
 
-    // To add: Instead of Center(child: Text('Profile Page')), we would
+    // +++To add: Instead of Center(child: Text('Profile Page')), we would
     // add possibly SingleChildScrollView() with all the widgets included
     // in the profile page
     Center(child: Text('Profile Page')),
