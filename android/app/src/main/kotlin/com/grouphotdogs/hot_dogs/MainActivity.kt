@@ -1,10 +1,12 @@
 package com.grouphotdogs.hot_dogs
 
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.widget.FrameLayout
 import androidx.camera.core.*
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import io.flutter.embedding.android.FlutterActivity
 import java.util.concurrent.ExecutorService
@@ -13,6 +15,7 @@ import java.util.concurrent.Executors
 class MainActivity : FlutterActivity() {
     private lateinit var cameraExecutor: ExecutorService
     private lateinit var previewView: PreviewView
+    private val CAMERA_PERMISSION_CODE = 1001
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,8 +33,15 @@ class MainActivity : FlutterActivity() {
 
         cameraExecutor = Executors.newSingleThreadExecutor()
 
-        // Start the camera when the activity is created
-        startCamera()
+        // Check for camera permissions
+        if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.CAMERA)
+            != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(
+                this, arrayOf(android.Manifest.permission.CAMERA), CAMERA_PERMISSION_CODE
+            )
+        } else {
+            startCamera()
+        }
     }
 
     private fun startCamera() {
@@ -55,6 +65,18 @@ class MainActivity : FlutterActivity() {
                 exc.printStackTrace()
             }
         }, ContextCompat.getMainExecutor(this))
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int, permissions: Array<out String>, grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == CAMERA_PERMISSION_CODE && grantResults.isNotEmpty() &&
+            grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            startCamera()
+        } else {
+            println("Camera permission denied.")
+        }
     }
 
     override fun onDestroy() {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:flutter/services.dart';
+
+import 'camera_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -154,55 +155,6 @@ class _MyHomePageState extends State<MyHomePage> {
     });
   }
 
-  // Function to handle camera permission request
-  Future<void> _requestCameraPermission() async {
-    var status = await Permission.camera.status;
-
-    if (status.isDenied) {
-      // Show a custom dialog explaining why you need the camera permission
-      bool? isAccepted = await showDialog(
-        context: context,
-        builder: (BuildContext context) {
-          return AlertDialog(
-            title: const Text("Camera Permission Needed"),
-            content: const Text("This app needs access to your camera to take pictures."),
-            actions: [
-              TextButton(
-                child: const Text("Deny"),
-                onPressed: () {
-                  Navigator.of(context).pop(false);
-                },
-              ),
-              TextButton(
-                child: const Text("Accept"),
-                onPressed: () {
-                  Navigator.of(context).pop(true);
-                },
-              ),
-            ],
-          );
-        },
-      );
-
-      if (isAccepted == true) {
-        // Request the camera permission if the user accepted
-        status = await Permission.camera.request();
-        if (status.isGranted) {
-          // Permission granted, proceed with camera usage
-          await CameraService.startCamera();
-        } else if (status.isPermanentlyDenied) {
-          // If permission is permanently denied, prompt the user to enable it from settings
-          openAppSettings();
-        }
-      }
-    } else if (status.isGranted) {
-      // Permission already granted, proceed with camera usage
-      await CameraService.startCamera();
-    } else if (status.isPermanentlyDenied) {
-      // If permission is permanently denied, prompt the user to enable it from settings
-      openAppSettings();
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -222,13 +174,16 @@ class _MyHomePageState extends State<MyHomePage> {
               icon: const Icon(Icons.search),
               onPressed: () => _onItemTapped(1),
             ),
-            // Camera button that requests permission when pressed
             IconButton(
               icon: const Icon(Icons.camera_alt),
               onPressed: () async {
                 print("Camera Button Pressed");
-                await _requestCameraPermission();
-                // This will now only request permission when the button is clicked
+
+                // Navigate to the CameraPage after permission is granted
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => CameraPage()),
+                );
               },
             ),
             IconButton(
