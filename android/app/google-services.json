@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "450446729113",
+    "firebase_url": "https://hotdogs-612cd-default-rtdb.firebaseio.com",
+    "project_id": "hotdogs-612cd",
+    "storage_bucket": "hotdogs-612cd.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:450446729113:android:f6d525e5cce91b2b99fd08",
+        "android_client_info": {
+          "package_name": "com.hotDogs"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNxvfTfBe7FLzUxWlwTPhpUOWECIRCqHU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
