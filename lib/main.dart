@@ -131,71 +131,26 @@ class _MyHomePageState extends State<MyHomePage> {
           padding: const EdgeInsets.all(16.0),
             child: Column(
               children: [
+                // +++ Add the search bar here
+                for(int i in List.generate(11, (index) => index)) Container(
+                  padding: const EdgeInsets.all(24.0),
+                  decoration: BoxDecoration(
+                    color: Colors.green[100],
+                    border: Border.all(color: Colors.black, width: 4),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Row(
+                    children: [
+                      Text(
+                        // Once the database is setup we will change 'Recipe $i' by the actual recipe and image using the index i
+                          'Recipe $i'
+                      ),
+                      // +++Add fav button here
+                    ],
+                  ),
+                ),
                 // +++Add search bar here
-                Container(
-                  padding: const EdgeInsets.all(24.0),
-                  decoration: BoxDecoration(
-                    color: Colors.green[100],
-                    border: Border.all(color: Colors.black, width: 4),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: const Row(
-                    children: [
-                      Text(
-                        'Recipe 1'
-                      ),
-                      // +++Add fav button here
-                    ],
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.all(24.0),
-                  decoration: BoxDecoration(
-                    color: Colors.green[100],
-                    border: Border.all(color: Colors.black, width: 4),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: const Row(
-                    children: [
-                      Text(
-                          'Recipe 2'
-                      ),
-                      // +++Add fav button here
-                    ],
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.all(24.0),
-                  decoration: BoxDecoration(
-                    color: Colors.green[100],
-                    border: Border.all(color: Colors.black, width: 4),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: const Row(
-                    children: [
-                      Text(
-                          'Recipe 3'
-                      ),
-                      // +++Add fav button here
-                    ],
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.all(24.0),
-                  decoration: BoxDecoration(
-                    color: Colors.green[100],
-                    border: Border.all(color: Colors.black, width: 4),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: const Row(
-                    children: [
-                      Text(
-                          'Recipe 4'
-                      ),
-                      // +++Add fav button here
-                    ],
-                  ),
-                ),
+
               ],
             ),
         ),
@@ -241,4 +196,5 @@ class _MyHomePageState extends State<MyHomePage> {
     );
   }
 }
+
 
