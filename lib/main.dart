@@ -132,6 +132,8 @@ class _MyHomePageState extends State<MyHomePage> {
             child: Column(
               children: [
                 // +++ Add the search bar here
+
+                // List of recipe
                 for(int i in List.generate(11, (index) => index)) Container(
                   padding: const EdgeInsets.all(24.0),
                   decoration: BoxDecoration(
