@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:flutter/services.dart';
 
 void main() {
   runApp(const MyApp());
@@ -21,30 +23,24 @@ class MyHomePage extends StatefulWidget {
   @override
   _MyHomePageState createState() => _MyHomePageState();
 }
-class HomePage extends StatefulWidget {
-  @override
-  _MyHomePageState createState() => _MyHomePageState();
-}
 
 class _MyHomePageState extends State<MyHomePage> {
   int _selectedIndex = 0;
 
   static final List<Widget> _pages = <Widget>[
-
     // Home Page:
-     SingleChildScrollView(
+    SingleChildScrollView(
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
             const Padding(
               padding: EdgeInsets.all(16.0),
-              child:
-                  Text(
-                    "Hello [insert username]!",
-                    style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
-                  ),
-          ),
+              child: Text(
+                "Hello [insert username]!",
+                style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+              ),
+            ),
             const SizedBox(height: 10),
             Container(
               padding: const EdgeInsets.all(24.0),
@@ -54,7 +50,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Column(
-                children:[
+                children: [
                   const Text(
                     "Recipe of the day:",
                     style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
@@ -89,7 +85,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: const Column(
-                children:[
+                children: [
                   Text(
                     "Calories left to eat today: \n500",
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
@@ -106,7 +102,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: const Column(
-                children:[
+                children: [
                   Text(
                     "Quote of the day: \n"
                         "Remember to eat right!",
@@ -118,39 +114,33 @@ class _MyHomePageState extends State<MyHomePage> {
           ],
         ),
       ),
-     ),
+    ),
 
     // Recipes Page:
     const SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.all(16.0),
-          child: Column(
-            children: [
-              Padding(
-                padding: EdgeInsets.all(16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // To add: Instead of SizedBox(height: 80), here we would add the search bar
-                    SizedBox(height: 80),
-                    Text(
-                      "Recipe 1"
-                ),
-                SizedBox(height: 10),
-                Text(
-                  "Recipe 2"
-                ),
-                SizedBox(height: 10),
-                Text(
-                    "Recipe 3"
-                )
-              ],
+      child: Padding(
+        padding: EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            Padding(
+              padding: EdgeInsets.all(16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // To add: Instead of SizedBox(height: 80), here we would add the search bar
+                  SizedBox(height: 80),
+                  Text("Recipe 1"),
+                  SizedBox(height: 10),
+                  Text("Recipe 2"),
+                  SizedBox(height: 10),
+                  Text("Recipe 3"),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     ),
-  ),
 
     // To add: Instead of Center(child: Text('Profile Page')), we would
     // add possibly SingleChildScrollView() with all the widgets included
@@ -164,32 +154,103 @@ class _MyHomePageState extends State<MyHomePage> {
     });
   }
 
+  // Function to handle camera permission request
+  Future<void> _requestCameraPermission() async {
+    var status = await Permission.camera.status;
+
+    if (status.isDenied) {
+      // Show a custom dialog explaining why you need the camera permission
+      bool? isAccepted = await showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: const Text("Camera Permission Needed"),
+            content: const Text("This app needs access to your camera to take pictures."),
+            actions: [
+              TextButton(
+                child: const Text("Deny"),
+                onPressed: () {
+                  Navigator.of(context).pop(false);
+                },
+              ),
+              TextButton(
+                child: const Text("Accept"),
+                onPressed: () {
+                  Navigator.of(context).pop(true);
+                },
+              ),
+            ],
+          );
+        },
+      );
+
+      if (isAccepted == true) {
+        // Request the camera permission if the user accepted
+        status = await Permission.camera.request();
+        if (status.isGranted) {
+          // Permission granted, proceed with camera usage
+          await CameraService.startCamera();
+        } else if (status.isPermanentlyDenied) {
+          // If permission is permanently denied, prompt the user to enable it from settings
+          openAppSettings();
+        }
+      }
+    } else if (status.isGranted) {
+      // Permission already granted, proceed with camera usage
+      await CameraService.startCamera();
+    } else if (status.isPermanentlyDenied) {
+      // If permission is permanently denied, prompt the user to enable it from settings
+      openAppSettings();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: _pages[_selectedIndex], // Display the selected page
-
-      // Bottom Navigation Bar to switch between pages
-      bottomNavigationBar: BottomNavigationBar(
-        items: const <BottomNavigationBarItem>[
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.search),
-            label: 'Recipes',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Profile',
-          ),
-        ],
-        currentIndex: _selectedIndex,
-        selectedItemColor: Colors.blue,
-        onTap: _onItemTapped,  // Update selected index on tap
+      bottomNavigationBar: BottomAppBar(
+        shape: const CircularNotchedRectangle(),
+        notchMargin: 6.0,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            IconButton(
+              icon: const Icon(Icons.home),
+              onPressed: () => _onItemTapped(0),
+            ),
+            IconButton(
+              icon: const Icon(Icons.search),
+              onPressed: () => _onItemTapped(1),
+            ),
+            // Camera button that requests permission when pressed
+            IconButton(
+              icon: const Icon(Icons.camera_alt),
+              onPressed: () async {
+                print("Camera Button Pressed");
+                await _requestCameraPermission();
+                // This will now only request permission when the button is clicked
+              },
+            ),
+            IconButton(
+              icon: const Icon(Icons.person),
+              onPressed: () => _onItemTapped(2),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
+class CameraService {
+  static const platform = MethodChannel('com.grouphotdogs.hot_dogs/camera');
+
+  static Future<void> startCamera() async {
+    try {
+      await platform.invokeMethod('startCamera');
+      print('Camera started successfully.');
+    } catch (e) {
+      print('Failed to start camera: $e');
+    }
+  }
+}
