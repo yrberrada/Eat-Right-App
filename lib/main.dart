@@ -21,7 +21,10 @@ class MyHomePage extends StatefulWidget {
   @override
   _MyHomePageState createState() => _MyHomePageState();
 }
-
+class HomePage extends StatefulWidget {
+  @override
+  _MyHomePageState createState() => _MyHomePageState();
+}
 
 class _MyHomePageState extends State<MyHomePage> {
   int _selectedIndex = 0;
@@ -143,6 +146,7 @@ class _MyHomePageState extends State<MyHomePage> {
                     ],
                   ),
                 ),
+                // +++Add search bar here
 
               ],
             ),
