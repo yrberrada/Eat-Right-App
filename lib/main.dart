@@ -2,9 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MyApp());
 }
-
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -16,12 +14,8 @@ class MyApp extends StatelessWidget {
   }
 }
 
-
-
-
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
-
 
   @override
   Widget build(BuildContext context) {
@@ -122,13 +116,13 @@ class HomePage extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             IconButton(
-              icon: const Icon(Icons.home),
-              onPressed: () async {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => HomePage()),
-                );
-              }
+                icon: const Icon(Icons.home),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => HomePage()),
+                  );
+                }
             ),
             IconButton(
               icon: const Icon(Icons.search),
@@ -152,13 +146,13 @@ class HomePage extends StatelessWidget {
               },
             ),
             IconButton(
-              icon: const Icon(Icons.person),
-              onPressed: () async {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => ProfilePage()),
-                );
-              }
+                icon: const Icon(Icons.person),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => ProfilePage()),
+                  );
+                }
             ),
           ],
         ),
@@ -189,27 +183,27 @@ class RecipePage extends StatelessWidget {
               for(int i in List.generate(11, (index) => index)) Column(
                 children: [
                   Container(
-                padding: const EdgeInsets.all(24.0),
-                decoration: BoxDecoration(
-                  color: Colors.green[100],
-                  border: Border.all(color: Colors.black, width: 4),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Row(
-                  children: [
-                    InkWell(
-                        child: Text('Open the recipe $i'),
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (context) => TheRecipePage(n:i)),
-                          );
-                        }
-                    )
-                    // +++Add fav button here
-                  ],
-                ),
-              ),
+                    padding: const EdgeInsets.all(24.0),
+                    decoration: BoxDecoration(
+                      color: Colors.green[100],
+                      border: Border.all(color: Colors.black, width: 4),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Row(
+                      children: [
+                        InkWell(
+                            child: Text('Open the recipe $i'),
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (context) => TheRecipePage(n:i)),
+                              );
+                            }
+                        )
+                        // +++Add fav button here
+                      ],
+                    ),
+                  ),
                   const SizedBox(height: 20,)
                 ],
               ),
@@ -274,6 +268,9 @@ class RecipePage extends StatelessWidget {
 
 
 
+
+
+
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
@@ -285,7 +282,7 @@ class ProfilePage extends StatelessWidget {
           padding: EdgeInsets.all(16.0),
           child: Column(
             children: [
-          Center(child: Text('Profile Page')),
+              Center(child: Text('Profile Page')),
             ],
           ),
         ),
@@ -297,13 +294,13 @@ class ProfilePage extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             IconButton(
-              icon: const Icon(Icons.home),
-              onPressed: () async {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => HomePage()),
-                );
-              }
+                icon: const Icon(Icons.home),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => HomePage()),
+                  );
+                }
             ),
             IconButton(
               icon: const Icon(Icons.search),
@@ -318,7 +315,6 @@ class ProfilePage extends StatelessWidget {
               icon: const Icon(Icons.camera_alt),
               onPressed: () async {
                 print("Camera Button Pressed");
-
                 // Navigate to the CameraPage after permission is granted
                 // Navigator.push(
                 //   context,
@@ -338,7 +334,7 @@ class ProfilePage extends StatelessWidget {
           ],
         ),
       ),
-    );    
+    );
   }
 }
 
@@ -387,7 +383,6 @@ class TheRecipePage extends StatelessWidget {
               icon: const Icon(Icons.camera_alt),
               onPressed: () async {
                 print("Camera Button Pressed");
-
                 // Navigate to the CameraPage after permission is granted
                 // Navigator.push(
                 //   context,
@@ -410,4 +405,3 @@ class TheRecipePage extends StatelessWidget {
     );
   }
 }
-
