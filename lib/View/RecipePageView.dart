@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:hot_dogs/Model/RecipeModel.dart';
 import 'package:hot_dogs/ViewModel/RecipeViewModel.dart';
 
 
 class RecipePage extends StatelessWidget {
-  const RecipePage({super.key});
+
+  RecipePage({super.key});
 
   static String routeName = 'Recipe_Page';
+
+  List<Recipe> _recipes = List<Recipe>.empty();
 
   @override
   Widget build(BuildContext context) {
@@ -20,14 +24,14 @@ class RecipePage extends StatelessWidget {
               padding: const EdgeInsets.all(16.0),
               child: Column(
                 children: <Widget>[
-                  Text("A Recipe!"),
-                  Text("Recipe Sub Text"),
+                  Text(_recipes[index].name.toString()),
+                  Text(_recipes[index].id.toString()),
                 ],
               ),
             ),
           );
         },
-        itemCount: 35,
+        itemCount: _recipes.length,
       ),
     );
   }

@@ -132,23 +132,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // To add: Instead of SizedBox(height: 80), here we would add the search bar
-                    SizedBox(height: 80),
-                    Text(
-                      "Recipe 1"
-                ),
-                SizedBox(height: 10),
-                Text(
-                  "Recipe 2"
-                ),
-                SizedBox(height: 10),
-                Text(
-                    "Recipe 3"
-                ),
-              ],
-            ),
-          ),
-              TextButton(onPressed: () {callAPI();}, child: const Text("Click Me"))
+
         ],
       ),
     ),
