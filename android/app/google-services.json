@@ -8,9 +8,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1057723050712:android:f9e62794a109e68f0b05ad",
+        "mobilesdk_app_id": "1:1057723050712:android:68d78d0729da8fd90b05ad",
         "android_client_info": {
-          "package_name": "com.grouphotdogs.hotDogs"
+          "package_name": "com.grouphotdogs.hot_dogs"
         }
       },
       "oauth_client": [],
