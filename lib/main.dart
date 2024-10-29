@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hot_dogs/ViewModel/RecipeViewModel.dart';
 
 void main() {
   runApp(const MyApp());
@@ -121,12 +122,12 @@ class _MyHomePageState extends State<MyHomePage> {
      ),
 
     // Recipes Page:
-    const SingleChildScrollView(
+    SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.all(16.0),
+          padding: const EdgeInsets.all(16.0),
           child: Column(
             children: [
-              Padding(
+              const Padding(
                 padding: EdgeInsets.all(16.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -143,10 +144,11 @@ class _MyHomePageState extends State<MyHomePage> {
                 SizedBox(height: 10),
                 Text(
                     "Recipe 3"
-                )
+                ),
               ],
             ),
           ),
+              TextButton(onPressed: () {callAPI();}, child: const Text("Click Me"))
         ],
       ),
     ),
