@@ -21,16 +21,22 @@ void callAPI() async {
 Future fetchRecipes() async {
 
   var httpPackageURL = Uri.parse("https://www.themealdb.com/api/json/v1/1/search.php?f=b");
-  var httpResponsePackage = await http.get(httpPackageURL);
+  Map<String, String> headers = {'Content-Type': 'application/json'};
+  var httpResponsePackage = await http.get(httpPackageURL, headers: headers);
 
-  var recipes = List<Recipe>.empty();
+  var recipes1 = <Recipe>[];
+  final recipes = List.empty(growable: true);
+
+  var response = httpResponsePackage.body;
 
   if (httpResponsePackage.statusCode != 200) {
     print("Web Request Failed");
     return;
   }
 
-  var recipesJson = json.decode(httpResponsePackage.body);
+  var jsons = json.decode(response);
+  var recipesJson = jsons['meals'];
+  //return recipesJson.map((recipe) => new Recipe.fromJson(recipe)).toList();
   for (var recipeJson in recipesJson) {
     recipes.add(Recipe.fromJson(recipeJson));
   }

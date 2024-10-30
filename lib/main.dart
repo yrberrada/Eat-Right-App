@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hot_dogs/View/RecipePageView.dart';
 import 'package:hot_dogs/ViewModel/RecipeViewModel.dart';
 
 void main() {
@@ -106,9 +107,9 @@ class _MyHomePageState extends State<MyHomePage> {
                 border: Border.all(color: Colors.black, width: 4),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Column(
+              child: Column(
                 children:[
-                  Text(
+                  const Text(
                     "Quote of the day: \n"
                         "Remember to eat right!",
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
@@ -122,26 +123,13 @@ class _MyHomePageState extends State<MyHomePage> {
      ),
 
     // Recipes Page:
-    SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            children: [
-              const Padding(
-                padding: EdgeInsets.all(16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-
-        ],
-      ),
-    ),
-  ),
+    RecipePage(),
 
     // To add: Instead of Center(child: Text('Profile Page')), we would
     // add possibly SingleChildScrollView() with all the widgets included
     // in the profile page
     Center(child: Text('Profile Page')),
+
   ];
 
   void _onItemTapped(int index) {
