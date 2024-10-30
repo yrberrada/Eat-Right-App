@@ -18,6 +18,10 @@ class MyApp extends StatelessWidget {
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
+  // final databaseReference = FirebaseFirestore.instance.collection('users');
+  // databaseReference.doc('1').set({'name': "Example Name"});
+  // String name = databaseReference.doc('1').get(name);
+
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +35,7 @@ class HomePage extends StatelessWidget {
                 padding: EdgeInsets.all(16.0),
                 child:
                 Text(
+                  // "Hello $name!"
                   "Hello [insert username]!",
                   style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
                 ),
@@ -170,6 +175,10 @@ class HomePage extends StatelessWidget {
 
 class RecipePage extends StatelessWidget {
   const RecipePage({super.key});
+  // final databaseReference = FirebaseFirestore.instance.collection('recipes');
+  // List<String> names = [];
+  // for (int i in List.generate(11, (index) => index))
+  //    names[i] = databaseReference.doc('$i').get(name);
 
   @override
   Widget build(BuildContext context) {
@@ -194,7 +203,10 @@ class RecipePage extends StatelessWidget {
                     child: Row(
                       children: [
                         InkWell(
-                            child: Text('Open the recipe $i'),
+                            child: Text(
+                              //'$names[i]'
+                                'Open the recipe $i'
+                            ),
                             onTap: () {
                               Navigator.push(
                                 context,
@@ -345,6 +357,10 @@ class ProfilePage extends StatelessWidget {
 
 class TheRecipePage extends StatelessWidget {
   final int n;
+  // final databaseReference = FirebaseFirestore.instance.collection('recipes');
+  // String name = databaseReference.doc('$n').get(name);
+  // int cooking_time = databaseReference.doc('$n').get(time);
+  // List<String> ingredients = databaseReference.doc('$n').get(ingredients);
 
   const TheRecipePage({super.key, required this.n});
 
@@ -353,6 +369,11 @@ class TheRecipePage extends StatelessWidget {
     return Scaffold(
       body: Center(
         child: Text(
+          //'Name: $name\n'
+          // 'Cooking time: $cooking_time\n'
+          // 'Ingredients:\n'
+          // for(i in ingredients)
+          //    '- $ingredients[i]\n'
           'This is recipe $n',
           style: TextStyle(fontSize: 24),
         ),
