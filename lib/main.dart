@@ -1,5 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:hot_dogs/View/RecipePageView.dart';
+import 'package:hot_dogs/ViewModel/RecipeViewModel.dart';
 
 void main() {
   runApp(const MyApp());
@@ -268,11 +270,6 @@ class RecipePage extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
