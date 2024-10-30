@@ -357,10 +357,6 @@ class ProfilePage extends StatelessWidget {
 
 class TheRecipePage extends StatelessWidget {
   final int n;
-  // final databaseReference = FirebaseFirestore.instance.collection('recipes');
-  // String name = databaseReference.doc('$n').get(name);
-  // int cooking_time = databaseReference.doc('$n').get(time);
-  // List<String> ingredients = databaseReference.doc('$n').get(ingredients);
 
   const TheRecipePage({super.key, required this.n});
 
@@ -369,11 +365,6 @@ class TheRecipePage extends StatelessWidget {
     return Scaffold(
       body: Center(
         child: Text(
-          //'Name: $name\n'
-          // 'Cooking time: $cooking_time\n'
-          // 'Ingredients:\n'
-          // for(i in ingredients)
-          //    '- $ingredients[i]\n'
           'This is recipe $n',
           style: TextStyle(fontSize: 24),
         ),
