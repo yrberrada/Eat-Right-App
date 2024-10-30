@@ -2,12 +2,6 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
@@ -18,10 +12,6 @@ class MyApp extends StatelessWidget {
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
-  // final databaseReference = FirebaseFirestore.instance.collection('users');
-  // databaseReference.doc('1').set({'name': "Example Name"});
-  // String name = databaseReference.doc('1').get(name);
-
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +25,6 @@ class HomePage extends StatelessWidget {
                 padding: EdgeInsets.all(16.0),
                 child:
                 Text(
-                  // "Hello $name!"
                   "Hello [insert username]!",
                   style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
                 ),
@@ -175,10 +164,6 @@ class HomePage extends StatelessWidget {
 
 class RecipePage extends StatelessWidget {
   const RecipePage({super.key});
-  // final databaseReference = FirebaseFirestore.instance.collection('recipes');
-  // List<String> names = [];
-  // for (int i in List.generate(11, (index) => index))
-  //    names[i] = databaseReference.doc('$i').get(name);
 
   @override
   Widget build(BuildContext context) {
@@ -203,10 +188,7 @@ class RecipePage extends StatelessWidget {
                     child: Row(
                       children: [
                         InkWell(
-                            child: Text(
-                              //'$names[i]'
-                                'Open the recipe $i'
-                            ),
+                            child: Text('Open the recipe $i'),
                             onTap: () {
                               Navigator.push(
                                 context,
