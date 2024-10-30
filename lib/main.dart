@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:hot_dogs/pages/RecipePage/recipe_page.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(MaterialApp(
+    home: RecipePage(),
+  ));
 }
 
 class MyApp extends StatelessWidget {
@@ -193,4 +195,4 @@ class _MyHomePageState extends State<MyHomePage> {
     );
   }
 }
-
+//
