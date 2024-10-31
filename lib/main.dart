@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'meal_plan_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -157,8 +156,6 @@ class _MyHomePageState extends State<MyHomePage> {
     // add possibly SingleChildScrollView() with all the widgets included
     // in the profile page
     Center(child: Text('Profile Page')),
-
-    Center(child: AutoNavigator())
   ];
 
   void _onItemTapped(int index) {
@@ -187,10 +184,6 @@ class _MyHomePageState extends State<MyHomePage> {
             icon: Icon(Icons.person),
             label: 'Profile',
           ),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.set_meal),
-            label: 'Meals',
-          ),
         ],
         currentIndex: _selectedIndex,
         selectedItemColor: Colors.blue,
@@ -200,18 +193,3 @@ class _MyHomePageState extends State<MyHomePage> {
   }
 }
 
-class AutoNavigator extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      Navigator.pushReplacement(
-        context, MaterialPageRoute(builder: (context) => MealPlanPage()),
-      );
-    });
-
-    return Text(
-      'Loading...',
-      style: TextStyle(fontSize: 24),
-    );
-  }
-}
