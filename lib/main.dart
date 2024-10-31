@@ -1,211 +1,226 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:permission_handler/permission_handler.dart';  // Added to manage permissions
+import 'package:camera/camera.dart'; // Import the camera package
+import 'package:flutter/services.dart';  // Import this for platform channels
 
-import 'camera_page.dart';
 
-void main() {
+
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();  // Ensure Flutter binding
   runApp(const MyApp());
 }
 
+// Main widget of the app
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: MyHomePage(),
+    return MaterialApp(
+      title: 'Eat Right',
+      theme: ThemeData(
+        primarySwatch: Colors.green,
+      ),
+      home: const HomePage(),  // Initial page of the app
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key});
+// Home page widget with navigation buttons
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
 
   @override
-  _MyHomePageState createState() => _MyHomePageState();
+  _HomePageState createState() => _HomePageState();  // Correct state class creation
 }
 
-class _MyHomePageState extends State<MyHomePage> {
-  int _selectedIndex = 0;
+// State class for HomePage
+class _HomePageState extends State<HomePage> {
+  static const platform = MethodChannel('com.hotdogs/navigation');  // Define the platform channel
 
-  static final List<Widget> _pages = <Widget>[
-    // Home Page:
-    SingleChildScrollView(
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            const Padding(
-              padding: EdgeInsets.all(16.0),
-              child: Text(
-                "Hello [insert username]!",
-                style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
-              ),
-            ),
-            const SizedBox(height: 10),
-            Container(
-              padding: const EdgeInsets.all(24.0),
-              decoration: BoxDecoration(
-                color: Colors.green[100],
-                border: Border.all(color: Colors.black, width: 4),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Column(
-                children: [
-                  const Text(
-                    "Recipe of the day:",
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 5),
-                  const Text(
-                    "This is an example of a recipe:\n"
-                        "Ingredients: \n"
-                        "- mushrooms\n"
-                        "- butter\n"
-                        "- pancakes\n"
-                        "- chocolate\n"
-                        "- fresh meat\n"
-                        "Cooking time: 1 hour\n"
-                        "Tips: Let it cool down after cooking is done.\n",
-                    style: TextStyle(fontSize: 20),
-                  ),
-                  Image.network(
-                    'https://www.tasteofhome.com/wp-content/uploads/2021/01/tasty-butter-chicken-curry-dish-from-indian-cuisine-1277362334.jpg?w=1200',
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 10),
-            Container(
-              padding: const EdgeInsets.all(24.0),
-              decoration: BoxDecoration(
-                color: Colors.green[100],
-                border: Border.all(color: Colors.black, width: 4),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Column(
-                children: [
-                  Text(
-                    "Calories left to eat today: \n500",
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 10),
-            Container(
-              padding: const EdgeInsets.all(24.0),
-              decoration: BoxDecoration(
-                color: Colors.green[100],
-                border: Border.all(color: Colors.black, width: 4),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Column(
-                children: [
-                  Text(
-                    "Quote of the day: \n"
-                        "Remember to eat right!",
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    ),
+  @override
+  void initState() {
+    super.initState();
 
-    // Recipes Page:
-    const SingleChildScrollView(
-      child: Padding(
-        padding: EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            Padding(
-              padding: EdgeInsets.all(16.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // To add: Instead of SizedBox(height: 80), here we would add the search bar
-                  SizedBox(height: 80),
-                  Text("Recipe 1"),
-                  SizedBox(height: 10),
-                  Text("Recipe 2"),
-                  SizedBox(height: 10),
-                  Text("Recipe 3"),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    ),
-
-    // To add: Instead of Center(child: Text('Profile Page')), we would
-    // add possibly SingleChildScrollView() with all the widgets included
-    // in the profile page
-    Center(child: Text('Profile Page')),
-  ];
-
-  void _onItemTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
+    // Method channel to handle navigation
+    platform.setMethodCallHandler((MethodCall call) async {
+      if (call.method == "navigateToHome") {
+        // Navigation logic (if needed) can go here
+      }
     });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Eat Right Home Page'),
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const CameraPage()),
+                );
+              },
+              child: const Text('Open Camera'),
+            ),
+            const SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const RecipePage()),
+                );
+              },
+              child: const Text('Show Recipes'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+
+
+// Camera page widget where the camera preview is displayed
+class CameraPage extends StatefulWidget {
+  const CameraPage({super.key});
+
+  @override
+  _CameraPageState createState() => _CameraPageState();
+}
+
+// State class to handle camera logic and UI
+class _CameraPageState extends State<CameraPage> {
+  late CameraController _controller;  // Camera controller
+  late Future<void> _initializeControllerFuture;  // Future to track initialization
+
+  @override
+  void initState() {
+    super.initState();
+    _checkCameraPermissionAndInitialize();  // Check permission and initialize camera
+  }
+
+  // Method to check camera permission and initialize the camera
+  Future<void> _checkCameraPermissionAndInitialize() async {
+    // Check if camera permission is granted
+    if (await Permission.camera.request().isGranted) {
+      final cameras = await availableCameras(); // Fetch available cameras
+      _controller = CameraController(
+        cameras.first,
+        ResolutionPreset.high,
+      );
+      _initializeControllerFuture = _controller.initialize();
+      setState(() {}); // Update UI after initialization
+    } else {
+      // Handle permission denied scenario
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Camera permission denied. Please enable it in settings.'),
+        ),
+      );
+      // Optionally, navigate back or show an alternative view
+      Navigator.pop(context); // Navigate back to the previous screen
+    }
   }
 
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _pages[_selectedIndex], // Display the selected page
-      bottomNavigationBar: BottomAppBar(
-        shape: const CircularNotchedRectangle(),
-        notchMargin: 6.0,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            IconButton(
-              icon: const Icon(Icons.home),
-              onPressed: () => _onItemTapped(0),
-            ),
-            IconButton(
-              icon: const Icon(Icons.search),
-              onPressed: () => _onItemTapped(1),
-            ),
-            IconButton(
-              icon: const Icon(Icons.camera_alt),
-              onPressed: () async {
-                print("Camera Button Pressed");
+      appBar: AppBar(
+        title: const Text('Camera'),
+      ),
+      body: FutureBuilder<void>(
+        future: _initializeControllerFuture,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.done) {
+            return CameraPreview(_controller);  // Show the camera preview
+          } else {
+            return const Center(child: CircularProgressIndicator());  // Show loading indicator
+          }
+        },
+      ),
+    );
+  }
 
-                // Navigate to the CameraPage after permission is granted
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => CameraPage()),
-                );
-              },
-            ),
-            IconButton(
-              icon: const Icon(Icons.person),
-              onPressed: () => _onItemTapped(2),
-            ),
-          ],
-        ),
+  @override
+  void dispose() {
+    _controller.dispose();  // Dispose of the controller when done
+    super.dispose();
+  }
+}
+
+// Recipe page widget displaying a list of recipes
+class RecipePage extends StatelessWidget {
+  const RecipePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Recipes'),
+      ),
+      body: ListView(
+        children: List.generate(11, (index) {
+          return Column(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(24.0),
+                decoration: BoxDecoration(
+                  color: Colors.green[100],
+                  border: Border.all(color: Colors.black, width: 4),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Row(
+                  children: [
+                    InkWell(
+                      child: Text('Open the recipe $index'),
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => TheRecipePage(n: index),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 20),
+            ],
+          );
+        }),
       ),
     );
   }
 }
 
-class CameraService {
-  static const platform = MethodChannel('com.grouphotdogs.hot_dogs/camera');
+// Individual recipe page displaying recipe details
+class TheRecipePage extends StatelessWidget {
+  final int n;  // Recipe index
 
-  static Future<void> startCamera() async {
-    try {
-      await platform.invokeMethod('startCamera');
-      print('Camera started successfully.');
-    } catch (e) {
-      print('Failed to start camera: $e');
-    }
+  const TheRecipePage({super.key, required this.n});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Recipe $n'),
+      ),
+      body: Center(
+        child: Text('Details for Recipe $n'),  // Placeholder for recipe details
+      ),
+    );
   }
 }
