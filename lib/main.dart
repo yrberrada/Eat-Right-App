@@ -162,6 +162,15 @@ class HomePage extends StatelessWidget {
                 );
               }
             ),
+            IconButton(
+                icon: const Icon(Icons.list),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => ProfilePage()),
+                  );
+                }
+            ),
           ],
         ),
       ),
@@ -180,45 +189,8 @@ class RecipePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            children: [
-              // +++ Add the search bar here
-              const SizedBox(height: 60,),
-              // List of recipe
-              for(int i in List.generate(11, (index) => index)) Column(
-                children: [
-                  Container(
-                padding: const EdgeInsets.all(24.0),
-                decoration: BoxDecoration(
-                  color: Colors.green[100],
-                  border: Border.all(color: Colors.black, width: 4),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Row(
-                  children: [
-                    InkWell(
-                        child: Text('Open the recipe $i'),
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (context) => TheRecipePage(n:i)),
-                          );
-                        }
-                    )
-                    // +++Add fav button here
-                  ],
-                ),
-              ),
-                  const SizedBox(height: 20,)
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
+      body: RecipePageView(),
+
       bottomNavigationBar: BottomAppBar(
         shape: const CircularNotchedRectangle(),
         notchMargin: 6.0,
@@ -257,6 +229,15 @@ class RecipePage extends StatelessWidget {
             ),
             IconButton(
                 icon: const Icon(Icons.person),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => ProfilePage()),
+                  );
+                }
+            ),
+            IconButton(
+                icon: const Icon(Icons.list),
                 onPressed: () async {
                   Navigator.push(
                     context,
@@ -332,6 +313,15 @@ class ProfilePage extends StatelessWidget {
                   );
                 }
             ),
+            IconButton(
+                icon: const Icon(Icons.list),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => ProfilePage()),
+                  );
+                }
+            ),
           ],
         ),
       ),
@@ -394,6 +384,15 @@ class TheRecipePage extends StatelessWidget {
             ),
             IconButton(
                 icon: const Icon(Icons.person),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => ProfilePage()),
+                  );
+                }
+            ),
+            IconButton(
+                icon: const Icon(Icons.list),
                 onPressed: () async {
                   Navigator.push(
                     context,
