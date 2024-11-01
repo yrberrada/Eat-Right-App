@@ -97,23 +97,88 @@ class _MyHomePageState extends State<MyHomePage> {
                 ],
               ),
             ),
-            const SizedBox(height: 10),
-            Container(
-              padding: const EdgeInsets.all(24.0),
-              decoration: BoxDecoration(
-                color: Colors.green[100],
-                border: Border.all(color: Colors.black, width: 4),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Column(
-                children:[
-                  Text(
-                    "Quote of the day: \n"
-                        "Remember to eat right!",
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                  ),
-                ],
-              ),
+            IconButton(
+                icon: const Icon(Icons.list),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => ProfilePage()),
+                  );
+                }
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+
+
+
+
+class RecipePage extends StatelessWidget {
+  const RecipePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: RecipePageView(),
+
+      bottomNavigationBar: BottomAppBar(
+        shape: const CircularNotchedRectangle(),
+        notchMargin: 6.0,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            IconButton(
+                icon: const Icon(Icons.home),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => HomePage()),
+                  );
+                }
+            ),
+            IconButton(
+              icon: const Icon(Icons.search),
+              onPressed: () async {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => RecipePage()),
+                );
+              },
+            ),
+            IconButton(
+              icon: const Icon(Icons.camera_alt),
+              onPressed: () async {
+                print("Camera Button Pressed");
+
+                // Navigate to the CameraPage after permission is granted
+                // Navigator.push(
+                //   context,
+                //   MaterialPageRoute(builder: (context) => CameraPage()),
+                // );
+              },
+            ),
+            IconButton(
+                icon: const Icon(Icons.person),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => ProfilePage()),
+                  );
+                }
+            ),
+            IconButton(
+                icon: const Icon(Icons.list),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => ProfilePage()),
+                  );
+                }
             ),
           ],
         ),
@@ -146,8 +211,17 @@ class _MyHomePageState extends State<MyHomePage> {
                 )
               ],
             ),
-          ),
-        ],
+            IconButton(
+                icon: const Icon(Icons.list),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => ProfilePage()),
+                  );
+                }
+            ),
+          ],
+        ),
       ),
     ),
   ),
@@ -169,25 +243,33 @@ class _MyHomePageState extends State<MyHomePage> {
     return Scaffold(
       body: _pages[_selectedIndex], // Display the selected page
 
-      // Bottom Navigation Bar to switch between pages
-      bottomNavigationBar: BottomNavigationBar(
-        items: const <BottomNavigationBarItem>[
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.search),
-            label: 'Recipes',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Profile',
-          ),
-        ],
-        currentIndex: _selectedIndex,
-        selectedItemColor: Colors.blue,
-        onTap: _onItemTapped,  // Update selected index on tap
+                // Navigate to the CameraPage after permission is granted
+                // Navigator.push(
+                //   context,
+                //   MaterialPageRoute(builder: (context) => CameraPage()),
+                // );
+              },
+            ),
+            IconButton(
+                icon: const Icon(Icons.person),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => ProfilePage()),
+                  );
+                }
+            ),
+            IconButton(
+                icon: const Icon(Icons.list),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => ProfilePage()),
+                  );
+                }
+            ),
+          ],
+        ),
       ),
     );
   }
