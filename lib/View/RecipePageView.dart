@@ -3,6 +3,8 @@ import 'package:hot_dogs/Model/RecipeModel.dart';
 import 'package:hot_dogs/ViewModel/RecipeViewModel.dart';
 
 class RecipePage extends StatefulWidget {
+  const RecipePage({super.key});
+
   @override
   RecipePageState createState() => RecipePageState();
 }
