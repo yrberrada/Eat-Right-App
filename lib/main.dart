@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hot_dogs/pages/RecipePage/recipe_page.dart';
 
 void main() {
-  runApp(MaterialApp(
-    home: RecipePage(),
-  ));
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -35,7 +33,7 @@ class _MyHomePageState extends State<MyHomePage> {
   static final List<Widget> _pages = <Widget>[
 
     // Home Page:
-     SingleChildScrollView(
+    SingleChildScrollView(
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -43,11 +41,11 @@ class _MyHomePageState extends State<MyHomePage> {
             const Padding(
               padding: EdgeInsets.all(16.0),
               child:
-                  Text(
-                    "Hello [insert username]!",
-                    style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
-                  ),
-          ),
+              Text(
+                "Hello [insert username]!",
+                style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+              ),
+            ),
             const SizedBox(height: 10),
             Container(
               padding: const EdgeInsets.all(24.0),
@@ -121,39 +119,39 @@ class _MyHomePageState extends State<MyHomePage> {
           ],
         ),
       ),
-     ),
+    ),
 
     // Recipes Page:
     const SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.all(16.0),
-          child: Column(
-            children: [
-              Padding(
-                padding: EdgeInsets.all(16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // To add: Instead of SizedBox(height: 80), here we would add the search bar
-                    SizedBox(height: 80),
-                    Text(
+      child: Padding(
+        padding: EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            Padding(
+              padding: EdgeInsets.all(16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // To add: Instead of SizedBox(height: 80), here we would add the search bar
+                  SizedBox(height: 80),
+                  Text(
                       "Recipe 1"
-                ),
-                SizedBox(height: 10),
-                Text(
-                  "Recipe 2"
-                ),
-                SizedBox(height: 10),
-                Text(
-                    "Recipe 3"
-                )
-              ],
+                  ),
+                  SizedBox(height: 10),
+                  Text(
+                      "Recipe 2"
+                  ),
+                  SizedBox(height: 10),
+                  Text(
+                      "Recipe 3"
+                  )
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     ),
-  ),
 
     // To add: Instead of Center(child: Text('Profile Page')), we would
     // add possibly SingleChildScrollView() with all the widgets included

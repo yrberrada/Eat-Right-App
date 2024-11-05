@@ -1,22 +1,22 @@
 {
   "project_info": {
-    "project_number": "450446729113",
-    "firebase_url": "https://hotdogs-612cd-default-rtdb.firebaseio.com",
-    "project_id": "hotdogs-612cd",
-    "storage_bucket": "hotdogs-612cd.appspot.com"
+    "project_number": "1057723050712",
+    "firebase_url": "https://hotdogs-7997e-default-rtdb.firebaseio.com",
+    "project_id": "hotdogs-7997e",
+    "storage_bucket": "hotdogs-7997e.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:450446729113:android:f6d525e5cce91b2b99fd08",
+        "mobilesdk_app_id": "1:1057723050712:android:68d78d0729da8fd90b05ad",
         "android_client_info": {
-          "package_name": "com.hotDogs"
+          "package_name": "com.grouphotdogs.hot_dogs"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCNxvfTfBe7FLzUxWlwTPhpUOWECIRCqHU"
+          "current_key": "AIzaSyAr4Gmtc99aEu1LO0kuPFO-tIw418EAsGY"
         }
       ],
       "services": {
