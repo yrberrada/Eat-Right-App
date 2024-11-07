@@ -47,16 +47,12 @@ class RecipePageState extends State<RecipePageView> {
                     padding: const EdgeInsets.all(16.0),
                     child: Column(
                       children: <Widget>[
-                        //Text(_recipes[index].name.toString()),
-                        //Text(_recipes[index].id.toString()),
-                        Text(data.toString()),
-                        IconButton(
-                          icon: Icon(
-                            data.isFavorite ? Icons.favorite : Icons.favorite_border,
-                            color: data.recipe.isFavorite ? Colors.red : Colors.grey,
-                        ),
-                        onPressed: () => _toggleFavorite(data),
-                      ),
+                        Text(data.name),
+                        Text(data.id),
+                        IconButton(onPressed: () => _toggleFavorite(data), icon: Icon(
+                                data.isFavorite ? Icons.favorite : Icons.favorite_border,
+                                color: data.isFavorite ? Colors.red : Colors.grey,
+                        ))
                       ],
                     ),
                   ),
