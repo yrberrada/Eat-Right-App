@@ -1,0 +1,26 @@
+import 'Model/RecipeModel.dart';
+
+abstract class IRecipeDatabaseAccessor {
+  // Create a new recipe entry.
+  // If this is a read-only database, this should throw a relevant exception.
+  void createRecipe(Recipe data);
+
+  // Returns whether the provided ID is valid for this database.
+  bool isIdValid(String id);
+
+  // Attempts to update a recipe by ID.
+  // If this database is read-only or id does not exist, this should throw a relevant exception.
+  void updateRecipe(Recipe data);
+
+  // Attempt to find recipe by ID number.
+  // If no recipe with this ID exists, this should throw a relevant exception.
+  Recipe getRecipe(String id);
+
+  // Search for and return N recipes by name.
+  // If no recipes are found, this should return an empty list.
+  List<Recipe> searchRecipeByName(String name, int N);
+
+  // Search for an return N recipes by the first character in their name.
+  // If no recipes are found, this should return an empty list.
+  List<Recipe> searchRecipeByFirstLetter(String letter, int N);
+}
