@@ -1,4 +1,4 @@
-import 'Model/RecipeModel.dart';
+import 'RecipeModel.dart';
 
 abstract class IRecipeDatabaseAccessor {
   // Create a new recipe entry.

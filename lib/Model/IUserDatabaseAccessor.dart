@@ -1,4 +1,4 @@
-import 'Model/UserModel.dart';
+import 'UserModel.dart';
 
 abstract class IUserDatabaseAccessor {
   // Create a new user.
