@@ -3,7 +3,7 @@ import 'UserModel.dart';
 abstract class IUserDatabaseAccessor {
   // Create a new user.
   // Is this applicable or will auth automatically do this?
-  Future<User> createUser();
+  Future<User> createUser(String name, String email);
 
   // Attempt to update a user by ID.
   // If this database is read-only or id does not exist, this should throw a relevant exception.
