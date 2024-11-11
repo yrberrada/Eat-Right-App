@@ -48,7 +48,34 @@ class _MealPlanPageState extends State<MealPlanPage> {
               key: _formKey,
               child: Column(
                 children: [
-                                   SizedBox(height: 20),
+                  DropdownButtonFormField<String>(
+                    value: _selectedDay,
+                    decoration: InputDecoration(labelText: 'Selet Day'),
+                    items: _mealPlan.keys
+                      .map((day) => DropdownMenuItem(
+                      value: day,
+                      child: Text(day),
+                    ))
+                      .toList(),
+                    onChanged: (value) {
+                      setState(() {
+                        _selectedDay = value!;
+                      });
+                    },
+                  ),
+                  TextFormField(
+                    decoration: InputDecoration(labelText: 'Meal Name'),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Please enter a meal name';
+                      }
+                      return null;
+                    },
+                    onSaved: (value) {
+                      _mealName = value!;
+                    },
+                  ),
+                  SizedBox(height: 20),
                   ElevatedButton(
                     onPressed: _addMeal,
                     child: Text('Add Meal'),
