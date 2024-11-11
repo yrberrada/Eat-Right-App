@@ -1,6 +1,6 @@
 import 'package:hot_dogs/Model/IRecipeDatabaseAccessor.dart';
 import 'package:hot_dogs/Model/RecipeModel.dart';
-import 'package:hot_dogs/Model/InvalidDatabaseIdException.dart'
+import 'package:hot_dogs/Model/InvalidDatabaseIdException.dart';
 
 class MultiRecipeDatabase implements IRecipeDatabaseAccessor {
   List<IRecipeDatabaseAccessor> _accessors;
