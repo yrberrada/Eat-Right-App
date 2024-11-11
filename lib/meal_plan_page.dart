@@ -48,7 +48,11 @@ class _MealPlanPageState extends State<MealPlanPage> {
               key: _formKey,
               child: Column(
                 children: [
+
                   SizedBox(height: 20),
+
+                                   SizedBox(height: 20),
+
                   ElevatedButton(
                     onPressed: _addMeal,
                     child: Text('Add Meal'),

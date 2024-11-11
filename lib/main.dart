@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:hot_dogs/View/RecipePageView.dart';
 import 'package:hot_dogs/ViewModel/RecipeViewModel.dart';
 import 'package:hot_dogs/meal_plan_page.dart';
+
 import 'package:table_calendar/table_calendar.dart';
 import 'dart:collection';
+
 
 void main() {
   runApp(const MyApp());
@@ -404,4 +406,3 @@ class TheRecipePage extends StatelessWidget {
     );
   }
 }
-
