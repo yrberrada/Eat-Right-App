@@ -2,6 +2,7 @@ class Recipe {
 
   String id;
   String name;
+  bool isFavorite = false;
   String? category;
   String? instructions;
 
@@ -95,60 +96,60 @@ class Recipe {
       // this.measure18,
       // this.measure19,
       // this.measure20,
-  {required this.id, required this.name});
+          {required this.id, required this.name});
 
 
   factory Recipe.fromJson(Map<String, dynamic> json) {
     return Recipe (
-    id: json['idMeal'],
-    name: json['strMeal'],
-    // category = json['strCategory'];
-    // instructions = json['strInstructions'];
-    //
-    // mealPicture = json['strMealThumb'];
-    // youtubeLink = json['strYoutube'];
-    //
-    // ingredient1 = json['strIngredient1'];
-    // ingredient2 = json['strIngredient2'];
-    // ingredient3 = json['strIngredient3'];
-    // ingredient4 = json['strIngredient4'];
-    // ingredient5 = json['strIngredient5'];
-    // ingredient6 = json['strIngredient6'];
-    // ingredient7 = json['strIngredient7'];
-    // ingredient8 = json['strIngredient8'];
-    // ingredient9 = json['strIngredient9'];
-    // ingredient10 = json['strIngredient10'];
-    // ingredient11 = json['strIngredient11'];
-    // ingredient12 = json['strIngredient12'];
-    // ingredient13 = json['strIngredient13'];
-    // ingredient14 = json['strIngredient14'];
-    // ingredient15 = json['strIngredient15'];
-    // ingredient16 = json['strIngredient16'];
-    // ingredient17 = json['strIngredient17'];
-    // ingredient18 = json['strIngredient18'];
-    // ingredient19 = json['strIngredient19'];
-    // ingredient20 = json['strIngredient20'];
-    //
-    // measure1 = json['strMeasure1'];
-    // measure2 = json['strMeasure2'];
-    // measure3 = json['strMeasure3'];
-    // measure4 = json['strMeasure4'];
-    // measure5 = json['strMeasure5'];
-    // measure6 = json['strMeasure6'];
-    // measure7 = json['strMeasure7'];
-    // measure8 = json['strMeasure8'];
-    // measure9 = json['strMeasure9'];
-    // measure10 = json['strMeasure10'];
-    // measure11 = json['strMeasure11'];
-    // measure12 = json['strMeasure12'];
-    // measure13 = json['strMeasure13'];
-    // measure14 = json['strMeasure14'];
-    // measure15 = json['strMeasure15'];
-    // measure16 = json['strMeasure16'];
-    // measure17 = json['strMeasure17'];
-    // measure18 = json['strMeasure18'];
-    // measure19 = json['strMeasure19'];
-    // measure20 = json['strMeasure20'];
+      id: json['idMeal'],
+      name: json['strMeal'],
+      // category = json['strCategory'];
+      // instructions = json['strInstructions'];
+      //
+      // mealPicture = json['strMealThumb'];
+      // youtubeLink = json['strYoutube'];
+      //
+      // ingredient1 = json['strIngredient1'];
+      // ingredient2 = json['strIngredient2'];
+      // ingredient3 = json['strIngredient3'];
+      // ingredient4 = json['strIngredient4'];
+      // ingredient5 = json['strIngredient5'];
+      // ingredient6 = json['strIngredient6'];
+      // ingredient7 = json['strIngredient7'];
+      // ingredient8 = json['strIngredient8'];
+      // ingredient9 = json['strIngredient9'];
+      // ingredient10 = json['strIngredient10'];
+      // ingredient11 = json['strIngredient11'];
+      // ingredient12 = json['strIngredient12'];
+      // ingredient13 = json['strIngredient13'];
+      // ingredient14 = json['strIngredient14'];
+      // ingredient15 = json['strIngredient15'];
+      // ingredient16 = json['strIngredient16'];
+      // ingredient17 = json['strIngredient17'];
+      // ingredient18 = json['strIngredient18'];
+      // ingredient19 = json['strIngredient19'];
+      // ingredient20 = json['strIngredient20'];
+      //
+      // measure1 = json['strMeasure1'];
+      // measure2 = json['strMeasure2'];
+      // measure3 = json['strMeasure3'];
+      // measure4 = json['strMeasure4'];
+      // measure5 = json['strMeasure5'];
+      // measure6 = json['strMeasure6'];
+      // measure7 = json['strMeasure7'];
+      // measure8 = json['strMeasure8'];
+      // measure9 = json['strMeasure9'];
+      // measure10 = json['strMeasure10'];
+      // measure11 = json['strMeasure11'];
+      // measure12 = json['strMeasure12'];
+      // measure13 = json['strMeasure13'];
+      // measure14 = json['strMeasure14'];
+      // measure15 = json['strMeasure15'];
+      // measure16 = json['strMeasure16'];
+      // measure17 = json['strMeasure17'];
+      // measure18 = json['strMeasure18'];
+      // measure19 = json['strMeasure19'];
+      // measure20 = json['strMeasure20'];
     );
   }
 }
