@@ -1,5 +1,10 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:hot_dogs/View/RecipePageView.dart';
+import 'package:hot_dogs/ViewModel/RecipeViewModel.dart';
+import 'package:hot_dogs/meal_plan_page.dart';
+import 'package:table_calendar/table_calendar.dart';
+import 'dart:collection';
 
 void main() {
   runApp(const MyApp());
@@ -7,6 +12,7 @@ void main() {
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
@@ -15,20 +21,12 @@ class MyApp extends StatelessWidget {
   }
 }
 
+
+
+
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
-  // final databaseReference = FirebaseFirestore.instance.collection('users');
-  // Future<DocumentSnapshot> retrieveData() async {
-  //   return databaseReference.doc('1').get();
-  // }
-  // String name = 'error';
-  // @override
-  // Future<void> getName() async{
-  //   databaseReference.doc('1').set({'name': "Example Name"});
-  //   DocumentSnapshot data = await retrieveData();
-  //   name = data.get('name');
-  // }
 
   @override
   Widget build(BuildContext context) {
@@ -38,11 +36,10 @@ class HomePage extends StatelessWidget {
           padding: const EdgeInsets.all(16.0),
           child: Column(
             children: [
-               const Padding(
+              const Padding(
                 padding: EdgeInsets.all(16.0),
                 child:
                 Text(
-                  // "Hello $name"
                   "Hello [insert username]!",
                   style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
                 ),
@@ -168,6 +165,15 @@ class HomePage extends StatelessWidget {
                   );
                 }
             ),
+            IconButton(
+                icon: const Icon(Icons.list),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => MealPlanPage()),
+                  );
+                }
+            ),
           ],
         ),
       ),
@@ -175,56 +181,14 @@ class HomePage extends StatelessWidget {
   }
 }
 
-
-
-
-
-
 class RecipePage extends StatelessWidget {
   const RecipePage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            children: [
-              // +++ Add the search bar here
-              const SizedBox(height: 60,),
-              // List of recipe
-              for(int i in List.generate(11, (index) => index)) Column(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(24.0),
-                    decoration: BoxDecoration(
-                      color: Colors.green[100],
-                      border: Border.all(color: Colors.black, width: 4),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Row(
-                      children: [
-                        InkWell(
-                            child: Text('Open the recipe $i'),
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(builder: (context) => TheRecipePage(n:i)),
-                              );
-                            }
-                        )
-                        // +++Add fav button here
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 20,)
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
+      body: RecipePageView(),
+
       bottomNavigationBar: BottomAppBar(
         shape: const CircularNotchedRectangle(),
         notchMargin: 6.0,
@@ -270,20 +234,21 @@ class RecipePage extends StatelessWidget {
                   );
                 }
             ),
+            IconButton(
+                icon: const Icon(Icons.list),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => MealPlanPage()),
+                  );
+                }
+            ),
           ],
         ),
       ),
     );
   }
 }
-
-
-
-
-
-
-
-
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -329,6 +294,7 @@ class ProfilePage extends StatelessWidget {
               icon: const Icon(Icons.camera_alt),
               onPressed: () async {
                 print("Camera Button Pressed");
+
                 // Navigate to the CameraPage after permission is granted
                 // Navigator.push(
                 //   context,
@@ -342,6 +308,15 @@ class ProfilePage extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(builder: (context) => ProfilePage()),
+                  );
+                }
+            ),
+            IconButton(
+                icon: const Icon(Icons.list),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => MealPlanPage()),
                   );
                 }
             ),
@@ -397,6 +372,7 @@ class TheRecipePage extends StatelessWidget {
               icon: const Icon(Icons.camera_alt),
               onPressed: () async {
                 print("Camera Button Pressed");
+
                 // Navigate to the CameraPage after permission is granted
                 // Navigator.push(
                 //   context,
@@ -413,9 +389,19 @@ class TheRecipePage extends StatelessWidget {
                   );
                 }
             ),
+            IconButton(
+                icon: const Icon(Icons.list),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => MealPlanPage()),
+                  );
+                }
+            ),
           ],
         ),
       ),
     );
   }
 }
+
