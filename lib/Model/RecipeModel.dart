@@ -102,7 +102,6 @@ class Recipe {
    required this.instructions, required this.mealPicture, required this.youtubeLink,
    });
 
-
   factory Recipe.fromJson(Map<String, dynamic> json) {
     return Recipe (
     id: json['idMeal'],

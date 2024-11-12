@@ -54,24 +54,24 @@ class RecipePageState extends State<RecipePageView> {
                         IconButton(onPressed: () => _toggleFavorite(data), icon: Icon(
                                 data.isFavorite ? Icons.favorite : Icons.favorite_border,
                                 color: data.isFavorite ? Colors.red : Colors.grey,
-                        ))
-                      ],
-                    ),
-                  ),
-                );
-              },
-            );
+                              ))
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  );
+                }
               }
-            }
-            else if (snapshot.hasError) {
-              return Center(
-                child: Text('${snapshot.error}'),
+              else if (snapshot.hasError) {
+                return Center(
+                  child: Text('${snapshot.error}'),
+                );
+              }
+              return const Center (
+                child: CircularProgressIndicator(),
               );
-            }
-          return const Center (
-            child: CircularProgressIndicator(),
-          );
-          }),
+            }),
       ),
     );
   }
