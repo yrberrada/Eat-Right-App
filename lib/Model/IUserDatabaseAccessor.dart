@@ -11,7 +11,7 @@ abstract class IUserDatabaseAccessor {
 
   // Attempt to find a user by ID.
   // If no user with this ID exists, this should throw a relevant exception.
-  Future<List<User>> getUser(String id);
+  Future<User> getUser(String id);
 
   // Search for users by name.
   // If no users are found, this should return an empty list.
