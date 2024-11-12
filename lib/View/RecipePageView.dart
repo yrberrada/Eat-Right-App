@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:hot_dogs/Model/ApiSearchModel.dart';
+import 'package:hot_dogs/Model/ApiSearchTypesModel.dart';
 import 'package:hot_dogs/Model/RecipeModel.dart';
 import 'package:hot_dogs/ViewModel/RecipeViewModel.dart';
 
@@ -33,23 +35,23 @@ class RecipePageState extends State<RecipePageView> {
       ),
       body: SafeArea(
         child: FutureBuilder(
-            future: fetchRecipes(),
-            builder: (BuildContext context, AsyncSnapshot snapshot) {
-              if (snapshot.connectionState == ConnectionState.done) {
-                if (snapshot.hasData) {
-                  return ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: snapshot.data!.length,
-                    itemBuilder: (context, index) {
-                      final data = snapshot.data![index];
-                      return Card (
-                        child: Padding(
-                          padding: const EdgeInsets.all(16.0),
-                          child: Column(
-                            children: <Widget>[
-                              Text(data.name),
-                              Text(data.id),
-                              IconButton(onPressed: () => _toggleFavorite(data), icon: Icon(
+          future: ApiSearchModel().apiSearch(ApiSearchType.ByLetter, null, "b", null),
+          builder: (BuildContext context, AsyncSnapshot snapshot) {
+            if (snapshot.connectionState == ConnectionState.done) {
+              if (snapshot.hasData) {
+            return ListView.builder(
+              shrinkWrap: true,
+              itemCount: snapshot.data!.length,
+              itemBuilder: (context, index) {
+                final data = snapshot.data![index];
+                return Card (
+                  child: Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Column(
+                      children: <Widget>[
+                        Text(data.name),
+                        Text(data.id),
+                        IconButton(onPressed: () => _toggleFavorite(data), icon: Icon(
                                 data.isFavorite ? Icons.favorite : Icons.favorite_border,
                                 color: data.isFavorite ? Colors.red : Colors.grey,
                               ))
