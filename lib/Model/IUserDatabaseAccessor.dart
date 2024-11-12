@@ -16,4 +16,6 @@ abstract class IUserDatabaseAccessor {
   // Search for users by name.
   // If no users are found, this should return an empty list.
   Future<List<User>> searchUserByName(String name);
+
 }
+

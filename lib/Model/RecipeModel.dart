@@ -3,11 +3,13 @@ class Recipe {
   String id;
   String name;
   bool isFavorite = false;
-  String? category;
-  String? instructions;
+  String category;
+  String instructions;
 
-  String? mealPicture;
-  String? youtubeLink;
+  String mealPicture;
+  String youtubeLink;
+
+  var ingredients = <String>[];
 
   String? ingredient1;
   String? ingredient2;
@@ -53,9 +55,10 @@ class Recipe {
 
   Recipe(
   { this.category,
-      this.instructions,
-      this.mealPicture,
-      this.youtubeLink,
+      required this.instructions,
+      required this.mealPicture,
+      required this.youtubeLink,
+      required this.category,
       this.ingredient1,
       this.ingredient2,
       this.ingredient3,
@@ -99,17 +102,16 @@ class Recipe {
       required this.id,
       required this.name});
 
-
   factory Recipe.fromJson(Map<String, dynamic> json) {
     return Recipe (
     id: json['idMeal'],
     name: json['strMeal'],
-    // category = json['strCategory'];
-    // instructions = json['strInstructions'];
-    //
-    // mealPicture = json['strMealThumb'];
-    // youtubeLink = json['strYoutube'];
-    //
+    category: json['strCategory'],
+    instructions: json['strInstructions'],
+
+    mealPicture: json['strMealThumb'],
+    youtubeLink: json['strYoutube'],
+    
     // ingredient1 = json['strIngredient1'];
     // ingredient2 = json['strIngredient2'];
     // ingredient3 = json['strIngredient3'];

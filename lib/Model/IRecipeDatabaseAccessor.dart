@@ -26,4 +26,8 @@ abstract class IRecipeDatabaseAccessor {
   // Search for an return N recipes by the first character in their name.
   // If no recipes are found, this should return an empty list.
   Future<List<Recipe>> searchRecipeByFirstLetter(String letter, int N);
+
 }
+
+
+

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:hot_dogs/Model/ApiSearchModel.dart';
+import 'package:hot_dogs/Model/ApiSearchTypesModel.dart';
 import 'package:hot_dogs/Model/RecipeModel.dart';
 import 'package:hot_dogs/ViewModel/RecipeViewModel.dart';
 
@@ -33,7 +35,7 @@ class RecipePageState extends State<RecipePageView> {
       ),
       body: SafeArea(
         child: FutureBuilder(
-          future: fetchRecipes(),
+          future: ApiSearchModel().apiSearch(ApiSearchType.ByLetter, null, "b", null),
           builder: (BuildContext context, AsyncSnapshot snapshot) {
             if (snapshot.connectionState == ConnectionState.done) {
               if (snapshot.hasData) {
@@ -52,24 +54,24 @@ class RecipePageState extends State<RecipePageView> {
                         IconButton(onPressed: () => _toggleFavorite(data), icon: Icon(
                                 data.isFavorite ? Icons.favorite : Icons.favorite_border,
                                 color: data.isFavorite ? Colors.red : Colors.grey,
-                        ))
-                      ],
-                    ),
-                  ),
-                );
-              },
-            );
+                              ))
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  );
+                }
               }
-            }
-            else if (snapshot.hasError) {
-              return Center(
-                child: Text('${snapshot.error}'),
+              else if (snapshot.hasError) {
+                return Center(
+                  child: Text('${snapshot.error}'),
+                );
+              }
+              return const Center (
+                child: CircularProgressIndicator(),
               );
-            }
-          return const Center (
-            child: CircularProgressIndicator(),
-          );
-          }),
+            }),
       ),
     );
   }

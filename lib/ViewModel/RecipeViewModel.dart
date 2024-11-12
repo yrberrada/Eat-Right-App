@@ -39,7 +39,6 @@ Future<List> fetchRecipes() async {
 
   var jsons = json.decode(response);
   var recipesJson = jsons['meals'];
-  //return recipesJson.map((recipe) => new Recipe.fromJson(recipe)).toList();
   for (var recipeJson in recipesJson) {
     recipes.add(Recipe.fromJson(recipeJson));
   }
