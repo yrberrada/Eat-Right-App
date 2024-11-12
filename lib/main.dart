@@ -284,7 +284,9 @@ class ProfilePage extends StatelessWidget {
           padding: EdgeInsets.all(16.0),
           child: Column(
             children: [
-              Center(child: Text('Profile Page')),
+              SizedBox(height: 60,),
+              CircleAvatar(radius: 65,),
+              Center(child: Text('User name')),
             ],
           ),
         ),
