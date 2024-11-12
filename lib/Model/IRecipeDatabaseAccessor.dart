@@ -2,11 +2,14 @@ import 'RecipeModel.dart';
 
 abstract class IRecipeDatabaseAccessor {
   // Create a new recipe entry.
+  // Returns the ID number of the new recipe entry.
   // If this is a read-only database, this should throw a relevant exception.
-  Future<void> createRecipe(Recipe data);
+  Future<String> createRecipe();
 
   // Returns whether the provided ID is valid for this database.
-  Future<bool> isIdValid(String id);
+  bool isIdValid(String id);
+
+  Future<bool> doesIdExist(String id);
 
   // Attempts to update a recipe by ID.
   // If this database is read-only or id does not exist, this should throw a relevant exception.
