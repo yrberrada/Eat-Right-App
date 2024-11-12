@@ -54,11 +54,10 @@ class Recipe {
   String? measure20;
 
   Recipe(
-  { this.category,
+  { required this.category,
       required this.instructions,
       required this.mealPicture,
       required this.youtubeLink,
-      required this.category,
       this.ingredient1,
       this.ingredient2,
       this.ingredient3,
