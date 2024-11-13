@@ -5,6 +5,7 @@ import 'package:hot_dogs/Model/RecipeModel.dart';
 import 'package:hot_dogs/ViewModel/RecipeViewModel.dart';
 
 import 'package:hot_dogs/View/RecipeListCardView.dart';
+import 'package:hot_dogs/ViewModel/FirebaseRecipeDatabase.dart';
 
 
 class RecipePageView extends StatefulWidget {
@@ -13,24 +14,39 @@ class RecipePageView extends StatefulWidget {
 }
 
 class RecipePageState extends State<RecipePageView> {
-
-  static String routeName = 'Recipe_Page';
+  List<Recipe> recipes = []; // Initialize an empty list for recipes
+  final String userId = '0000';
 
   @override
   void initState() {
     super.initState();
+    fetchRecipes(); // Fetch recipes when the page initializes
   }
 
-  void _toggleFavorite(Recipe recipe) {
+  // Fetch recipes from Firebase using FirebaseRecipeDatabase
+  Future<void> fetchRecipes() async {
+    try {
+      final db = FirebaseRecipeDatabase();
+      final List<Recipe> fetchedRecipes = await db.getAllRecipes(); // Fetch recipes from Firebase
+      setState(() {
+        recipes = fetchedRecipes; // Update the recipes list with the fetched data
+      });
+    } catch (error) {
+      print("Error fetching recipes: $error");
+      //  display an error message to the user
+    }
+  }
+
+  // Toggle the favorite status of a recipe.
+  void _toggleFavorite(Recipe recipe) async {
     setState(() {
       recipe.isFavorite = !recipe.isFavorite;
     });
-    toggleFavoriteStatus(recipe); //  call API to save status
+    await toggleFavoriteStatus(recipe, userId); // save favorite status
   }
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       appBar: AppBar(
         title: const Text('Recipes'),

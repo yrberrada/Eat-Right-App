@@ -1,7 +1,7 @@
 class Recipe {
-
   String id;
   String name;
+
   bool isFavorite = false;
   String category;
   String instructions;
@@ -33,75 +33,7 @@ class Recipe {
   String? ingredient19;
   String? ingredient20;
 
-  String? measure1;
-  String? measure2;
-  String? measure3;
-  String? measure4;
-  String? measure5;
-  String? measure6;
-  String? measure7;
-  String? measure8;
-  String? measure9;
-  String? measure10;
-  String? measure11;
-  String? measure12;
-  String? measure13;
-  String? measure14;
-  String? measure15;
-  String? measure16;
-  String? measure17;
-  String? measure18;
-  String? measure19;
-  String? measure20;
-
-  Recipe(
-      // this.category,
-      // this.instructions,
-      // this.mealPicture,
-      // this.youtubeLink,
-      // this.ingredient1,
-      // this.ingredient2,
-      // this.ingredient3,
-      // this.ingredient4,
-      // this.ingredient5,
-      // this.ingredient6,
-      // this.ingredient7,
-      // this.ingredient8,
-      // this.ingredient9,
-      // this.ingredient10,
-      // this.ingredient11,
-      // this.ingredient12,
-      // this.ingredient13,
-      // this.ingredient14,
-      // this.ingredient15,
-      // this.ingredient16,
-      // this.ingredient17,
-      // this.ingredient18,
-      // this.ingredient19,
-      // this.ingredient20,
-      // this.measure1,
-      // this.measure2,
-      // this.measure3,
-      // this.measure4,
-      // this.measure5,
-      // this.measure6,
-      // this.measure7,
-      // this.measure8,
-      // this.measure9,
-      // this.measure10,
-      // this.measure11,
-      // this.measure12,
-      // this.measure13,
-      // this.measure14,
-      // this.measure15,
-      // this.measure16,
-      // this.measure17,
-      // this.measure18,
-      // this.measure19,
-      // this.measure20,
-  {required this.id, required this.name, required this.category,
-   required this.instructions, required this.mealPicture, required this.youtubeLink,
-   });
+  Recipe({required this.id, required this.name, this.isFavorite = false});
 
   factory Recipe.fromJson(Map<String, dynamic> json) {
     return Recipe (
@@ -143,3 +75,4 @@ class Recipe {
     measurements = list;
   }
 }
+
