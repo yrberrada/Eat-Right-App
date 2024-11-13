@@ -4,6 +4,8 @@ import 'package:hot_dogs/Model/ApiSearchTypesModel.dart';
 import 'package:hot_dogs/Model/RecipeModel.dart';
 import 'package:hot_dogs/ViewModel/RecipeViewModel.dart';
 
+import 'package:hot_dogs/View/RecipeListCardView.dart';
+
 
 class RecipePageView extends StatefulWidget {
   @override
@@ -44,21 +46,22 @@ class RecipePageState extends State<RecipePageView> {
               itemCount: snapshot.data!.length,
               itemBuilder: (context, index) {
                 final data = snapshot.data![index];
-                return Card (
-                  child: Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Column(
-                      children: <Widget>[
-                        Text(data.name),
-                        Text(data.id),
-                        IconButton(onPressed: () => _toggleFavorite(data), icon: Icon(
-                                data.isFavorite ? Icons.favorite : Icons.favorite_border,
-                                color: data.isFavorite ? Colors.red : Colors.grey,
-                              ))
-                            ],
-                          ),
-                        ),
-                      );
+                return RecipeCard(title: data.name, id: data.id, category: data.category, thumbnailUrl: data.mealPicture);
+                // return Card (
+                //   child: Padding(
+                //     padding: const EdgeInsets.all(16.0),
+                //     child: Column(
+                //       children: <Widget>[
+                //         Text(data.name),
+                //         Text(data.id),
+                //         IconButton(onPressed: () => _toggleFavorite(data), icon: Icon(
+                //                 data.isFavorite ? Icons.favorite : Icons.favorite_border,
+                //                 color: data.isFavorite ? Colors.red : Colors.grey,
+                //               ))
+                //             ],
+                //           ),
+                //         ),
+                //       );
                     },
                   );
                 }
