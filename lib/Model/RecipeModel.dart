@@ -33,7 +33,7 @@ class Recipe {
   String? ingredient19;
   String? ingredient20;
 
-  Recipe({required this.id, required this.name, this.isFavorite = false});
+  Recipe({required this.id, required this.name, required this.category, required this.instructions, required this.mealPicture, required this.youtubeLink, this.isFavorite = false});
 
   factory Recipe.fromJson(Map<String, dynamic> json) {
     return Recipe (
