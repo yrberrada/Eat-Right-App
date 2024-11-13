@@ -50,6 +50,8 @@ class ApiSearchModel {
 
     for(var recipe in recipeJson) {
       recipesToReturn.add(Recipe.fromJson(recipe));
+      // recipesToReturn.last.GetIngredientList(recipe);
+      // recipesToReturn.last.GetMeasurementsList(recipe);
     }
     return recipesToReturn;
   }

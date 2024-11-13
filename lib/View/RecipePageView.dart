@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
-import '../Model/RecipeModel.dart';
-import '../ViewModel/FirebaseRecipeDatabase.dart';
-import '../ViewModel/RecipeViewModel.dart';
+import 'package:hot_dogs/Model/ApiSearchModel.dart';
+import 'package:hot_dogs/Model/ApiSearchTypesModel.dart';
+import 'package:hot_dogs/Model/RecipeModel.dart';
+import 'package:hot_dogs/ViewModel/RecipeViewModel.dart';
+
+import 'package:hot_dogs/View/RecipeListCardView.dart';
+import 'package:hot_dogs/ViewModel/FirebaseRecipeDatabase.dart';
+
 
 class RecipePageView extends StatefulWidget {
   @override
@@ -46,25 +51,46 @@ class RecipePageState extends State<RecipePageView> {
       appBar: AppBar(
         title: const Text('Recipes'),
       ),
-      body: recipes.isEmpty
-          ? Center(child: CircularProgressIndicator()) //  loading spinner while fetching
-          : ListView.builder(
-        itemCount: recipes.length,
-        itemBuilder: (context, index) {
-          final recipe = recipes[index];
-          return Card(
-            child: ListTile(
-              title: Text(recipe.name), // Display the real recipe name
-              trailing: IconButton(
-                icon: Icon(
-                  recipe.isFavorite ? Icons.favorite : Icons.favorite_border,
-                  color: recipe.isFavorite ? Colors.red : Colors.grey,
-                ),
-                onPressed: () => _toggleFavorite(recipe),
-              ),
-            ),
-          );
-        },
+      body: SafeArea(
+        child: FutureBuilder(
+          future: ApiSearchModel().apiSearch(ApiSearchType.ByLetter, null, "b", null),
+          builder: (BuildContext context, AsyncSnapshot snapshot) {
+            if (snapshot.connectionState == ConnectionState.done) {
+              if (snapshot.hasData) {
+            return ListView.builder(
+              shrinkWrap: true,
+              itemCount: snapshot.data!.length,
+              itemBuilder: (context, index) {
+                final data = snapshot.data![index];
+                return RecipeCard(title: data.name, id: data.id, category: data.category, thumbnailUrl: data.mealPicture);
+                // return Card (
+                //   child: Padding(
+                //     padding: const EdgeInsets.all(16.0),
+                //     child: Column(
+                //       children: <Widget>[
+                //         Text(data.name),
+                //         Text(data.id),
+                //         IconButton(onPressed: () => _toggleFavorite(data), icon: Icon(
+                //                 data.isFavorite ? Icons.favorite : Icons.favorite_border,
+                //                 color: data.isFavorite ? Colors.red : Colors.grey,
+                //               ))
+                //             ],
+                //           ),
+                //         ),
+                //       );
+                    },
+                  );
+                }
+              }
+              else if (snapshot.hasError) {
+                return Center(
+                  child: Text('${snapshot.error}'),
+                );
+              }
+              return const Center (
+                child: CircularProgressIndicator(),
+              );
+            }),
       ),
     );
   }
