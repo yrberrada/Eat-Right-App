@@ -3,12 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:hot_dogs/View/RecipePageView.dart';
 import 'package:hot_dogs/ViewModel/RecipeViewModel.dart';
 import 'package:hot_dogs/meal_plan_page.dart';
-
+import 'package:firebase_core/firebase_core.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'dart:collection';
 
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
   runApp(const MyApp());
 }
 
@@ -18,13 +20,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
+      debugShowCheckedModeBanner: false,
       home: HomePage(),
     );
   }
 }
-
-
-
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
