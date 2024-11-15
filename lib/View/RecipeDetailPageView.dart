@@ -40,7 +40,7 @@ class _RecipeDetailPageState extends State<RecipeDetailPageView> {
                   child: Row(
                     children: [
                       IconButton(
-                        onPressed: (){},
+                        onPressed: (){Navigator.pop(context);},
                         style: IconButton.styleFrom(
                           backgroundColor: Colors.white,
                           shape: RoundedRectangleBorder(

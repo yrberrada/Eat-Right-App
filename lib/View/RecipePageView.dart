@@ -25,16 +25,17 @@ class RecipePageState extends State<RecipePageView> {
 
   // Fetch recipes from Firebase using FirebaseRecipeDatabase
   Future<void> fetchRecipes() async {
-    try {
-      final db = FirebaseRecipeDatabase();
-      final List<Recipe> fetchedRecipes = await db.getAllRecipes(); // Fetch recipes from Firebase
-      setState(() {
-        recipes = fetchedRecipes; // Update the recipes list with the fetched data
-      });
-    } catch (error) {
-      print("Error fetching recipes: $error");
-      //  display an error message to the user
-    }
+    // try {
+    //   final db = FirebaseRecipeDatabase();
+    //   final List<Recipe> fetchedRecipes = await db.getAllRecipes(); // Fetch recipes from Firebase
+    //   setState(() {
+    //     recipes = fetchedRecipes; // Update the recipes list with the fetched data
+    //   });
+    // } catch (error) {
+    //   print("Error fetching recipes: $error");
+    //   //  display an error message to the user
+    // }
+    recipes = await ApiSearchModel().apiSearch(ApiSearchType.ByLetter, null, 'b', null);
   }
 
   // Toggle the favorite status of a recipe.
@@ -62,7 +63,7 @@ class RecipePageState extends State<RecipePageView> {
               itemCount: snapshot.data!.length,
               itemBuilder: (context, index) {
                 final data = snapshot.data![index];
-                return RecipeCard(title: data.name, id: data.id, category: data.category, thumbnailUrl: data.mealPicture);
+                return RecipeCard(recipe: data);
                 // return Card (
                 //   child: Padding(
                 //     padding: const EdgeInsets.all(16.0),
