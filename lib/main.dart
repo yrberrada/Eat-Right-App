@@ -1,8 +1,9 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:hot_dogs/View/RecipePageView.dart';
+import 'package:hot_dogs/View/ProfilePageView.dart';
 import 'package:hot_dogs/ViewModel/RecipeViewModel.dart';
-import 'package:hot_dogs/meal_plan_page.dart';
+import 'package:hot_dogs/View/MealPlanPageView.dart';
 
 import 'package:table_calendar/table_calendar.dart';
 import 'dart:collection';
