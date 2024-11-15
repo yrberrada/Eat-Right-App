@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:hot_dogs/Model/ApiSearchTypesModel.dart';
 import 'package:hot_dogs/Model/ApiStringBuilderModel.dart';
@@ -10,24 +11,7 @@ class ApiSearchModel {
 
   final ApiStringBuilderModel _stringBuilderModel = ApiStringBuilderModel();
 
-  Future apiSearch(ApiSearchType searchType, String? keyword, String? letter, int? id) async {
-
-    if (keyword == null && letter == null && id == null) throw 'NullRejectionException';
-
-    String searchString = '';
-    var recipesToReturn = <Recipe>[];
-
-    //Get Request URL
-    if (keyword != null && searchType == ApiSearchType.ByKeyword) {
-      searchString = _stringBuilderModel.keywordSearch(keyword);
-    }
-    else if (letter != null && searchType == ApiSearchType.ByLetter) {
-      searchString = _stringBuilderModel.letterSearch(letter);
-    }
-    else if (id != null && searchType == ApiSearchType.ByID) {
-      searchString = _stringBuilderModel.idSearch(id);
-    }
-
+  Future apiGetCall(String searchString) async {
     //Vars for get request
     var httpPackageURL = Uri.parse(searchString);
     Map<String, String> headers = {'Content-Type': 'application/json'};
@@ -43,9 +27,12 @@ class ApiSearchModel {
     if (httpResponsePackage.statusCode != 200) {
       throw "Web Request Failed To Call MealAPI";
     }
-    
-    //Decode Json and parse
-    var myJson = json.decode(httpResponsePackage.body);
+    return httpResponsePackage;
+  }
+
+  Future freeMealDbRecipeParse(var package) async {
+    var recipesToReturn = <Recipe>[];
+    var myJson = json.decode(package.body);
     var recipeJson = myJson['meals'];
 
     for(var recipe in recipeJson) {
@@ -54,5 +41,27 @@ class ApiSearchModel {
       recipesToReturn.last.GetMeasurementsList(recipe);
     }
     return recipesToReturn;
+  }
+
+  Future apiSearch(ApiSearchType searchType, String? keyword, String? letter, int? id) async {
+
+    if (keyword == null && letter == null && id == null) throw 'NullRejectionException';
+
+    var httpResponsePackage;
+
+    //Get Request URL
+    if (keyword != null && searchType == ApiSearchType.ByKeyword) {
+      httpResponsePackage = await apiGetCall(_stringBuilderModel.keywordSearch(keyword));
+
+    }
+    else if (letter != null && searchType == ApiSearchType.ByLetter) {
+      httpResponsePackage = await apiGetCall(_stringBuilderModel.letterSearch(letter));
+    }
+    else if (id != null && searchType == ApiSearchType.ByID) {
+      httpResponsePackage = await apiGetCall(_stringBuilderModel.idSearch(id));
+    }
+
+    //Decode Json and parse
+    return await freeMealDbRecipeParse(httpResponsePackage);
   }
 }
