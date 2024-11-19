@@ -25,7 +25,15 @@ class RecipePageState extends State<RecipePageView> {
 
   void searchRecipes(String? searchTerm) async {
     if (searchTerm != null) {
-      var recipe = await ApiSearchModel().apiSearch(ApiSearchType.ByKeyword, searchTerm, null, null);
+      var recipe;
+      if (searchTerm.length > 1 || searchTerm.length == 0) {
+        recipe = await ApiSearchModel().apiSearch(
+            ApiSearchType.ByKeyword, searchTerm, null, null);
+      }
+      else {
+        recipe = await ApiSearchModel().apiSearch(
+            ApiSearchType.ByLetter, null, searchTerm, null);
+      }
       setState(() {
         _recipes = recipe;
       });
