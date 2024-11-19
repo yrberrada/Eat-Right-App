@@ -14,7 +14,7 @@ class RecipePageView extends StatefulWidget {
 }
 
 class RecipePageState extends State<RecipePageView> {
-  List<Recipe> recipes = []; // Initialize an empty list for recipes
+  List<Recipe> _recipes = []; // Initialize an empty list for recipes
   final String userId = '0000';
 
   @override
@@ -23,8 +23,20 @@ class RecipePageState extends State<RecipePageView> {
     fetchRecipes(); // Fetch recipes when the page initializes
   }
 
+  void searchRecipes(String? searchTerm) async {
+    if (searchTerm != null) {
+      var recipe = await ApiSearchModel().apiSearch(ApiSearchType.ByKeyword, searchTerm, null, null);
+      setState(() {
+        _recipes = recipe;
+      });
+    }
+    else {
+      return;
+    }
+  }
+
   // Fetch recipes from Firebase using FirebaseRecipeDatabase
-  Future<void> fetchRecipes() async {
+  void fetchRecipes() async {
     // try {
     //   final db = FirebaseRecipeDatabase();
     //   final List<Recipe> fetchedRecipes = await db.getAllRecipes(); // Fetch recipes from Firebase
@@ -35,7 +47,12 @@ class RecipePageState extends State<RecipePageView> {
     //   print("Error fetching recipes: $error");
     //   //  display an error message to the user
     // }
-    recipes = await ApiSearchModel().apiSearch(ApiSearchType.ByLetter, null, 'b', null);
+
+    var recipes = await ApiSearchModel().apiSearch(ApiSearchType.ByLetter, null, 'b', null);
+
+    setState(() {
+      _recipes = recipes;
+    });
   }
 
   // Toggle the favorite status of a recipe.
@@ -53,46 +70,65 @@ class RecipePageState extends State<RecipePageView> {
         title: const Text('Recipes'),
       ),
       body: SafeArea(
-        child: FutureBuilder(
-          future: ApiSearchModel().apiSearch(ApiSearchType.ByLetter, null, "b", null),
-          builder: (BuildContext context, AsyncSnapshot snapshot) {
-            if (snapshot.connectionState == ConnectionState.done) {
-              if (snapshot.hasData) {
-            return ListView.builder(
-              shrinkWrap: true,
-              itemCount: snapshot.data!.length,
-              itemBuilder: (context, index) {
-                final data = snapshot.data![index];
-                return RecipeCard(recipe: data);
-                // return Card (
-                //   child: Padding(
-                //     padding: const EdgeInsets.all(16.0),
-                //     child: Column(
-                //       children: <Widget>[
-                //         Text(data.name),
-                //         Text(data.id),
-                //         IconButton(onPressed: () => _toggleFavorite(data), icon: Icon(
-                //                 data.isFavorite ? Icons.favorite : Icons.favorite_border,
-                //                 color: data.isFavorite ? Colors.red : Colors.grey,
-                //               ))
-                //             ],
-                //           ),
-                //         ),
-                //       );
-                    },
-                  );
-                }
-              }
-              else if (snapshot.hasError) {
-                return Center(
-                  child: Text('${snapshot.error}'),
-                );
-              }
-              return const Center (
-                child: CircularProgressIndicator(),
-              );
-            }),
+        child: ListView(
+          children: [
+            searchBarWidget(),
+            recipeListViewWidget()
+          ]
+        ),
       ),
     );
+  }
+
+  Widget searchBarWidget() {
+    return SizedBox(
+      width: MediaQuery.sizeOf(context).width * .9,
+      child: TextField(
+        onSubmitted: (value) {
+          searchRecipes(value);
+        },
+        decoration: const InputDecoration(
+          border: OutlineInputBorder(),
+          hintText: "Search..."
+        ),
+      ),
+    );
+  }
+
+  Widget recipeListViewWidget() {
+    if (_recipes.isNotEmpty) {
+      return SizedBox(
+        height: MediaQuery.sizeOf(context).height * .8,
+        width: MediaQuery.sizeOf(context).width,
+        child: ListView.builder(
+        shrinkWrap: true,
+        itemCount: _recipes.length,
+        itemBuilder: (context, index) {
+          final data = _recipes[index];
+          return RecipeCard(recipe: data);
+          // return Card (
+          //   child: Padding(
+          //     padding: const EdgeInsets.all(16.0),
+          //     child: Column(
+          //       children: <Widget>[
+          //         Text(data.name),
+          //         Text(data.id),
+          //         IconButton(onPressed: () => _toggleFavorite(data), icon: Icon(
+          //                 data.isFavorite ? Icons.favorite : Icons.favorite_border,
+          //                 color: data.isFavorite ? Colors.red : Colors.grey,
+          //               ))
+          //             ],
+          //           ),
+          //         ),
+          //       );
+          },
+        )
+      );
+    }
+    else {
+      return const Center (
+        child: CircularProgressIndicator(),
+      );
+    }
   }
 }
