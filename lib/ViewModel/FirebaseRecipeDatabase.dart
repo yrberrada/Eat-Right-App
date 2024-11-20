@@ -20,7 +20,7 @@ class FirebaseRecipeDatabase {
     final snapshot = await _userFavoritesRef.child(userId).get();
     if (snapshot.exists && snapshot.value != null) {
       final Map<String, dynamic> recipeIds = Map<String, dynamic>.from(snapshot.value as Map);
-      //return recipeIds.keys.map((id) => Recipe(id: id, name: '0000')).toList();
+      return recipeIds.keys.map((id) => Recipe(id: id, name: '0000', category: '', instructions: '', mealPicture: '', youtubeLink: '')).toList();
     }
     return [];
   }
