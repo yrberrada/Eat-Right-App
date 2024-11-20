@@ -3,9 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:hot_dogs/View/RecipePageView.dart';
 import 'package:hot_dogs/ViewModel/RecipeViewModel.dart';
 import 'package:hot_dogs/meal_plan_page.dart';
-
+import 'Model/DummyUserDatabase.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'dart:collection';
+import 'dart:math';
 
 
 void main() {
@@ -17,7 +18,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return  MaterialApp(
       home: HomePage(),
     );
   }
@@ -25,10 +26,29 @@ class MyApp extends StatelessWidget {
 
 
 
+class HomePage extends StatefulWidget {
+  @override
+  _HomePageState createState() => _HomePageState();
+}
 
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+class _HomePageState extends State<HomePage> {
 
+  DummyUserDatabase users = DummyUserDatabase();
+  String name = '';
+  List<String> quotes = ['Health is not about the weight you lose, but about the life you gain!', 'A healthy outside starts from the inside', 'Wellness is the key to a rich, fulfilling life', 'Remember to eat well!', 'The greatest wealth is health'];
+  String quote = '';
+
+  @override
+  void initState() {
+    super.initState();
+    getName();
+    quotes.shuffle();
+    quote = quotes[0];
+  }
+
+  @override getName() async {
+    name = await users.getUsername('0000');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,11 +58,11 @@ class HomePage extends StatelessWidget {
           padding: const EdgeInsets.all(16.0),
           child: Column(
             children: [
-              const Padding(
+              Padding(
                 padding: EdgeInsets.all(16.0),
                 child:
                 Text(
-                  "Hello [insert username]!",
+                  "Hello $name",
                   style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
                 ),
               ),
@@ -127,11 +147,11 @@ class HomePage extends StatelessWidget {
                   border: Border.all(color: Colors.black, width: 4),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Column(
+                child: Column(
                   children:[
                     Text(
                       "Quote of the day: \n"
-                          "Remember to eat right!",
+                          "$quote",
                       style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                     ),
                   ],
@@ -273,20 +293,45 @@ class RecipePage extends StatelessWidget {
   }
 }
 
-class ProfilePage extends StatelessWidget {
-  const ProfilePage({super.key});
+class ProfilePage extends StatefulWidget {
+  @override
+  _ProfilePageState createState() => _ProfilePageState();
+}
+
+class _ProfilePageState extends State<ProfilePage> {
+  String name = '';
+  DummyUserDatabase users = DummyUserDatabase();
+
+  @override
+  void initState() {
+    super.initState();
+    getName();
+  }
+
+  @override getName() async {
+    name = await users.getUsername('0000');
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: const SingleChildScrollView(
+      body:
+      SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(16.0),
           child: Column(
             children: [
-              SizedBox(height: 60,),
-              CircleAvatar(radius: 65,),
-              Center(child: Text('User name')),
+              SizedBox(
+                height: 60,
+              ),
+              CircleAvatar(
+                radius: 65,
+              ),
+              Center(
+                  child:
+                  Text(
+                      '$name'
+                  )),
             ],
           ),
         ),
