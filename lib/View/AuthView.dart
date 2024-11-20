@@ -16,6 +16,7 @@ class AuthView extends StatelessWidget {
         if(!snapshot.hasData) {
           return SignInScreen(
             providers: [
+              EmailAuthProvider(),
               GoogleProvider(clientId: "1057723050712-smjq01vg1vnnmku380rcakgcdm0vdit6.apps.googleusercontent.com"),
             ],
           );
