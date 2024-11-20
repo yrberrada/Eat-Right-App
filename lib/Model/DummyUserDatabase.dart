@@ -21,6 +21,10 @@ class DummyUserDatabase implements IUserDatabaseAccessor {
     _userList.add(data);
   }
 
+  Future<User> getCurrentUser() async {
+    return _userList[0];
+  }
+
   Future<User> getUser(String id) async {
     return _userList.firstWhere((user) { return user.id == id; } );
   }
