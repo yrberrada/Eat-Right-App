@@ -3,7 +3,7 @@
     "project_number": "1057723050712",
     "firebase_url": "https://hotdogs-7997e-default-rtdb.firebaseio.com",
     "project_id": "hotdogs-7997e",
-    "storage_bucket": "hotdogs-7997e.appspot.com"
+    "storage_bucket": "hotdogs-7997e.firebasestorage.app"
   },
   "client": [
     {
@@ -13,7 +13,12 @@
           "package_name": "com.grouphotdogs.hot_dogs"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "1057723050712-smjq01vg1vnnmku380rcakgcdm0vdit6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyAr4Gmtc99aEu1LO0kuPFO-tIw418EAsGY"
@@ -21,7 +26,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1057723050712-smjq01vg1vnnmku380rcakgcdm0vdit6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
