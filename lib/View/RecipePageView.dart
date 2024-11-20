@@ -16,6 +16,7 @@ class RecipePageView extends StatefulWidget {
 class RecipePageState extends State<RecipePageView> {
   List<Recipe> _recipes = []; // Initialize an empty list for recipes
   final String userId = '0000';
+  FirebaseRecipeDatabase _db = FirebaseRecipeDatabase();
 
   @override
   void initState() {
@@ -45,16 +46,6 @@ class RecipePageState extends State<RecipePageView> {
 
   // Fetch recipes from Firebase using FirebaseRecipeDatabase
   void fetchRecipes() async {
-    // try {
-    //   final db = FirebaseRecipeDatabase();
-    //   final List<Recipe> fetchedRecipes = await db.getAllRecipes(); // Fetch recipes from Firebase
-    //   setState(() {
-    //     recipes = fetchedRecipes; // Update the recipes list with the fetched data
-    //   });
-    // } catch (error) {
-    //   print("Error fetching recipes: $error");
-    //   //  display an error message to the user
-    // }
 
     var recipes = await ApiSearchModel().apiSearch(ApiSearchType.ByLetter, null, 'b', null);
 
@@ -90,7 +81,7 @@ class RecipePageState extends State<RecipePageView> {
 
   Widget searchBarWidget() {
     return SizedBox(
-      width: MediaQuery.sizeOf(context).width * .9,
+      width: MediaQuery.sizeOf(context).width * .8,
       child: TextField(
         onSubmitted: (value) {
           searchRecipes(value);
@@ -114,28 +105,21 @@ class RecipePageState extends State<RecipePageView> {
         itemBuilder: (context, index) {
           final data = _recipes[index];
           return RecipeCard(recipe: data);
-          // return Card (
-          //   child: Padding(
-          //     padding: const EdgeInsets.all(16.0),
-          //     child: Column(
-          //       children: <Widget>[
-          //         Text(data.name),
-          //         Text(data.id),
+          // Chauncey's Favorites button code
           //         IconButton(onPressed: () => _toggleFavorite(data), icon: Icon(
           //                 data.isFavorite ? Icons.favorite : Icons.favorite_border,
           //                 color: data.isFavorite ? Colors.red : Colors.grey,
           //               ))
-          //             ],
-          //           ),
-          //         ),
-          //       );
           },
         )
       );
     }
     else {
-      return const Center (
-        child: CircularProgressIndicator(),
+      return const Padding(
+        padding: const EdgeInsets.all(50.00),
+          child: Center (
+            child: CircularProgressIndicator(),
+        )
       );
     }
   }
