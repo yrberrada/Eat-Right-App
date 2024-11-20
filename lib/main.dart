@@ -5,12 +5,12 @@ import 'package:hot_dogs/ViewModel/RecipeViewModel.dart';
 import 'package:hot_dogs/meal_plan_page.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:table_calendar/table_calendar.dart';
+import 'package:hot_dogs/View/AuthView.dart';
+import 'package:hot_dogs/View/FirebaseDbFutureBuilder.dart';
 import 'dart:collection';
 
 
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
   runApp(const MyApp());
 }
 
@@ -21,7 +21,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: HomePage(),
+      home: FirebaseDbFutureBuilder(homePage: AuthView(nextPage: HomePage())),
     );
   }
 }
