@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:hot_dogs/Model/RecipeModel.dart';
+import 'package:hot_dogs/View/RecipeDetailPageView.dart';
 
 class RecipeCard extends StatelessWidget {
-  final String title;
-  final String id;
-  final String category;
-  final String thumbnailUrl;
+
+  final Recipe recipe;
+
   RecipeCard({
-    required this.title,
-    required this.id,
-    required this.category,
-    required this.thumbnailUrl,
+    required this.recipe,
   });
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GestureDetector(
+      onTap: ()=> Navigator.push(context, MaterialPageRoute(builder: (context)=> RecipeDetailPageView(recipe: recipe))),
+      child: Container(
       margin: EdgeInsets.symmetric(horizontal: 22, vertical: 10),
       width: MediaQuery.of(context).size.width,
       height: 180,
@@ -36,7 +36,7 @@ class RecipeCard extends StatelessWidget {
             Colors.black.withOpacity(0.35),
             BlendMode.multiply,
           ),
-          image: NetworkImage(thumbnailUrl),
+          image: NetworkImage(recipe.mealPicture),
           fit: BoxFit.cover,
         ),
       ),
@@ -46,7 +46,7 @@ class RecipeCard extends StatelessWidget {
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 5.0),
               child: Text(
-                title,
+                recipe.name,
                 style: TextStyle(
                   fontSize: 19,
                   color: Colors.white
@@ -77,7 +77,7 @@ class RecipeCard extends StatelessWidget {
                         size: 18,
                       ),
                       SizedBox(width: 7),
-                      Text(category, style: TextStyle(color: Colors.white)),
+                      Text(recipe.category, style: TextStyle(color: Colors.white)),
                     ],
                   ),
                 ),
@@ -96,7 +96,7 @@ class RecipeCard extends StatelessWidget {
                         size: 18,
                       ),
                       SizedBox(width: 7),
-                      Text(id, style: TextStyle(color: Colors.white)),
+                      Text(recipe.id, style: TextStyle(color: Colors.white)),
                     ],
                   ),
                 )
@@ -106,6 +106,7 @@ class RecipeCard extends StatelessWidget {
           ),
         ],
       ),
+    )
     );
   }
 }

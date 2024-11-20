@@ -1,9 +1,7 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:hot_dogs/View/RecipePageView.dart';
-import 'package:hot_dogs/ViewModel/RecipeViewModel.dart';
-import 'package:hot_dogs/meal_plan_page.dart';
-import 'package:firebase_core/firebase_core.dart';
+import 'package:hot_dogs/View/MealPlanPageView.dart';
+
 import 'package:table_calendar/table_calendar.dart';
 import 'package:hot_dogs/View/AuthView.dart';
 import 'package:hot_dogs/View/FirebaseDbFutureBuilder.dart';

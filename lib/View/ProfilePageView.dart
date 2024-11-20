@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'ViewModel/FirebaseRecipeDatabase.dart';
-import 'Model/RecipeModel.dart';
+import 'package:hot_dogs/ViewModel/FirebaseRecipeDatabase.dart';
+import 'package:hot_dogs/Model/RecipeModel.dart';
 
 class ProfilePage extends StatefulWidget {
   @override
