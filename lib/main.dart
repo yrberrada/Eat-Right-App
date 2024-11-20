@@ -11,7 +11,7 @@ import 'dart:collection';
 
 
 void main() async {
-  runApp(const FirebaseDbFutureBuilder(homePage: const MyApp()));
+  runApp(const AuthView(nextPage: const FirebaseDbFutureBuilder(homePage: const MyApp())));
 }
 
 class MyApp extends StatelessWidget {
@@ -21,7 +21,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: AuthView(nextPage: HomePage()),
+      home: HomePage(),
     );
   }
 }
