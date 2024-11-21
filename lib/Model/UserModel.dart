@@ -5,5 +5,9 @@ class User {
   String profileImageUrl;
   List<String> favoriteRecipeIds; // Stores IDs of favorite recipes
 
-  User(this.id, this.name, this.email, this.profileImageUrl, this.favoriteRecipeIds);
+  User({required this.id,
+    required this.name,
+    required this.email,
+    required this.profileImageUrl,
+    required this.favoriteRecipeIds});
 }
