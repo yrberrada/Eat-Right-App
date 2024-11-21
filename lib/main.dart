@@ -3,7 +3,7 @@ import 'package:hot_dogs/View/HomePageView.dart';
 import 'package:hot_dogs/View/MealPlanPageView.dart';
 import 'package:hot_dogs/View/AuthView.dart';
 import 'package:hot_dogs/View/FirebaseDbFutureBuilder.dart';
-
+import '../Model/DummyUserDatabase.dart';
 import 'View/RecipePageNavBarView.dart';
 
 
@@ -34,20 +34,51 @@ class HomePage extends StatelessWidget {
 }
 
 
+
+
+class AsyncTextWidget extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<Text>(
+      future: getName(), // Call your async function here
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return CircularProgressIndicator(); // Show a loading indicator while waiting
+        } else if (snapshot.hasError) {
+          return Text('Error: ${snapshot.error}');
+        } else {
+          return snapshot.data ?? Text('No data'); // Display the result
+        }
+      },
+    );
+  }
+}
+
+Future<Text> getName() async {
+  DummyUserDatabase users = DummyUserDatabase();
+  String name = await users.getUsername('0000');
+  return Text(
+    '$name',
+    style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.bold),
+
+  );
+}
+
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: const SingleChildScrollView(
+      body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(16.0),
           child: Column(
             children: [
               SizedBox(height: 60,),
               CircleAvatar(radius: 65,),
-              Center(child: Text('User name')),
+              Center(
+                  child: AsyncTextWidget()),
             ],
           ),
         ),
