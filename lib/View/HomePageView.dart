@@ -3,21 +3,54 @@ import 'package:flutter/material.dart';
 import 'package:hot_dogs/View/MealPlanPageView.dart';
 import 'package:hot_dogs/View/MealPlanCalanderView.dart';
 import 'package:hot_dogs/View/RecipePageNavBarView.dart';
-
+import '../Model/DummyUserDatabase.dart';
 import 'package:hot_dogs/main.dart';
 
 
-class HomePageView extends StatefulWidget {
+class AsyncTextWidget extends StatelessWidget {
   @override
-  HomePageViewState createState() => HomePageViewState();
+  Widget build(BuildContext context) {
+    return FutureBuilder<Text>(
+      future: getName(), // Call your async function here
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return CircularProgressIndicator(); // Show a loading indicator while waiting
+        } else if (snapshot.hasError) {
+          return Text('Error: ${snapshot.error}');
+        } else {
+          return snapshot.data ?? Text('No data'); // Display the result
+        }
+      },
+    );
+  }
 }
 
-class HomePageViewState extends State<HomePageView> {
-  
+Future<Text> getName() async {
+  DummyUserDatabase users = DummyUserDatabase();
+  String name = await users.getUsername('0000');
+  return Text(
+    'Hello $name!',
+    style: TextStyle(color: Colors.green, fontSize: 20, fontWeight: FontWeight.bold),
+
+  );
+}
+
+class HomePageView extends StatefulWidget {
+  @override
+  _HomePageViewState createState() => _HomePageViewState();
+}
+
+class _HomePageViewState extends State<HomePageView> {
+
+  List<String> quotes = ['Health is not about the weight you lose, but about the life you gain!', 'A healthy outside starts from the inside', 'Wellness is the key to a rich, fulfilling life', 'Remember to eat well!', 'The greatest wealth is health'];
+  String quote = '';
 
   @override
   void initState() {
     super.initState();
+    getName();
+    quotes.shuffle();
+    quote = quotes[0];
   }
 
   @override
@@ -28,13 +61,10 @@ class HomePageViewState extends State<HomePageView> {
           padding: const EdgeInsets.all(16.0),
           child: Column(
             children: [
-              const Padding(
-                padding: EdgeInsets.all(16.0),
-                child:
-                Text(
-                  "Hello [insert username]!",
-                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
-                ),
+              Padding(
+                  padding: EdgeInsets.all(16.0),
+                  child:
+                  AsyncTextWidget()
               ),
               const SizedBox(height: 10),
               Container(
@@ -117,11 +147,11 @@ class HomePageViewState extends State<HomePageView> {
                   border: Border.all(color: Colors.black, width: 4),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Column(
+                child: Column(
                   children:[
                     Text(
                       "Quote of the day: \n"
-                          "Remember to eat right!",
+                          "$quote",
                       style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                     ),
                   ],
