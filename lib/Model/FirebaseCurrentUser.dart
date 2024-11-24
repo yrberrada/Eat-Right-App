@@ -10,20 +10,45 @@ class FirebaseCurrentUser implements IUser {
 
   FirebaseCurrentUser(this._firebaseUser, this._firebaseDocument) {
     _firebaseDocument.get().then((snap) {
-      if(snap['init'] == null) {
-        _firebaseDocument.update({
+      if(snap.exists == false) {
+        _firebaseDocument.set({
           'init': 1,
-          'name': getName(),
-          'email': getEmail(),
-          'profileImageUrl': getProfileImageUrl(),
+          'name': _getNameImpl(),
+          'email': _getEmailImpl(),
+          'profileImageUrl': _firebaseUser.photoURL,
           'favoriteRecipes': <Recipe>[],
         });
       }
     });
   }
 
-  Future<String> getId() async {
+  String _getIdImpl() {
     return _firebaseUser.uid;
+  }
+
+  String _getNameImpl() {
+    final displayName = _firebaseUser.displayName;
+
+    // If the user has no displayName, fallback to their email.
+    if(displayName == null || displayName == '') {
+      return _getEmailImpl();
+    }
+
+    // Otherwise, return displayName.
+    return displayName;
+  }
+
+  String _getEmailImpl() {
+    final email = _firebaseUser.email;
+    if(email == null) {
+      throw 'User does not have an email';
+    }
+
+    return email;
+  }
+
+  Future<String> getId() async {
+    return _getIdImpl();
   }
 
   Future<UserType> getType() async {
@@ -31,16 +56,9 @@ class FirebaseCurrentUser implements IUser {
   }
 
   Future<String> getName() async {
-    final displayName = _firebaseUser.displayName;
-
-    // If the user has no displayName, fallback to their email.
-    if(displayName == null) {
-      return getEmail();
-    }
-
-    // Otherwise, return displayName.
-    return displayName;
+    return _getNameImpl();
   }
+
   Future setName(String newName) async {
     // Update display name.
     _firebaseUser.updateDisplayName(newName);
@@ -52,12 +70,7 @@ class FirebaseCurrentUser implements IUser {
   }
 
   Future<String> getEmail() async {
-    final email = _firebaseUser.email;
-    if(email == null) {
-      throw 'User does not have an email';
-    }
-
-    return email;
+    return _getEmailImpl();
   }
 
   Future setEmail(String newEmail) async {
