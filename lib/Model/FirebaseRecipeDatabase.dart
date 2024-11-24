@@ -19,16 +19,19 @@ class FirebaseRecipeDatabase extends IRecipeDatabaseAccessor {
   }
 
   Recipe _documentToRecipe(var document) {
-    return Recipe(
+    var recipe = Recipe(
       id: document.id,
       name: document['name'],
       category: document['category'],
       instructions: document['instructions'],
       mealPicture: document['mealPictureUrl'],
       youtubeLink: document['youtubeLink'],
-      // ingredients: document['ingredients'],
-      // measurements: document['measurements']
     );
+
+    recipe.ingredients = document['ingredients'];
+    recipe.measurements = document['measurements'];
+
+    return recipe;
   }
 
   Future<String> createRecipe() async {
@@ -62,8 +65,8 @@ class FirebaseRecipeDatabase extends IRecipeDatabaseAccessor {
       'instructions': data.instructions,
       'mealPictureUrl': data.mealPicture,
       'youtubeLink': data.youtubeLink,
-      // 'ingredients': data.ingredients, // TODO: Uncomment when Recipe uses a list for this.
-      // 'measurements': data.measurements, // TODO: ^
+      'ingredients': data.ingredients,
+      'measurements': data.measurements,
     });
   }
 
