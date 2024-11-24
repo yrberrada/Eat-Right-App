@@ -12,6 +12,7 @@ class User {
   List<String> favoriteRecipeIds; // Stores IDs of favorite recipes
 
   User({required this.id,
+    required this.type,
     required this.name,
     required this.email,
     required this.profileImageUrl,
