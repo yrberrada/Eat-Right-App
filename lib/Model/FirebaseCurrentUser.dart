@@ -1,13 +1,25 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:hot_dogs/Model/IUser.dart';
+import 'package:hot_dogs/Model/RecipeModel.dart';
 
 
 class FirebaseCurrentUser implements IUser {
   final User _firebaseUser;
   final DocumentReference<Map<String, dynamic>> _firebaseDocument;
 
-  FirebaseCurrentUser(this._firebaseUser, this._firebaseDocument);
+  FirebaseCurrentUser(this._firebaseUser, this._firebaseDocument) {
+    _firebaseDocument.get().then((snap) {
+      if(snap['init'] == null) {
+        _firebaseDocument.update({
+          'name': getName(),
+          'email': getEmail(),
+          'profileImageUrl': getProfileImageUrl(),
+          'favoriteRecipes': <Recipe>[],
+        });
+      }
+    });
+  }
 
   Future<String> getId() async {
     return _firebaseUser.uid;
