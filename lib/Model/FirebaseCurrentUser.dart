@@ -12,6 +12,7 @@ class FirebaseCurrentUser implements IUser {
     _firebaseDocument.get().then((snap) {
       if(snap['init'] == null) {
         _firebaseDocument.update({
+          'init': 1,
           'name': getName(),
           'email': getEmail(),
           'profileImageUrl': getProfileImageUrl(),
