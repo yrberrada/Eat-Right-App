@@ -1,5 +1,11 @@
+enum UserType {
+  Email,
+  Google,
+}
+
 class User {
   String id;
+  UserType type;
   String name;
   String email;
   String profileImageUrl;
