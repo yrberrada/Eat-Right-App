@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:hot_dogs/Model/FirebaseUserDatabase.dart';
 import 'package:hot_dogs/View/MealPlanPageView.dart';
 import 'package:hot_dogs/View/MealPlanCalanderView.dart';
 import 'package:hot_dogs/View/RecipePageNavBarView.dart';
-import '../Model/DummyUserDatabase.dart';
 import 'package:hot_dogs/main.dart';
 
 
@@ -26,8 +26,9 @@ class AsyncTextWidget extends StatelessWidget {
 }
 
 Future<Text> getName() async {
-  DummyUserDatabase users = DummyUserDatabase();
-  String name = await users.getUsername('0000');
+  var user = await FirebaseUserDatabase().getCurrentUser();
+  String name = await user.getName();
+
   return Text(
     'Hello $name!',
     style: TextStyle(color: Colors.green, fontSize: 20, fontWeight: FontWeight.bold),
