@@ -16,6 +16,9 @@ abstract class IUserDatabaseAccessor {
   // Return the name of the user with the given id
   Future<String> getUsername(String id);
 
+  // Return the profile picture url of the user with the given id
+  Future<String> getProfilePic(String id);
+
   // Search for users by name.
   // If no users are found, this should return an empty list.
   Future<List<User>> searchUserByName(String name);
