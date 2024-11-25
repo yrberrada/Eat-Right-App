@@ -22,6 +22,7 @@ class FirebaseUserDatabase implements IUserDatabaseAccessor {
     throw 'Not Implemented';
   }
 
+
   Future<List<UserModel.IUser>> searchUserByName(String name) async {
     throw 'Not Implemented';
   }

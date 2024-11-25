@@ -35,37 +35,182 @@ class HomePage extends StatelessWidget {
 
 
 
-
-class AsyncTextWidget extends StatelessWidget {
+class ProfilePage extends StatefulWidget {
   @override
-  Widget build(BuildContext context) {
-    return FutureBuilder<Text>(
-      future: getName(), // Call your async function here
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return CircularProgressIndicator(); // Show a loading indicator while waiting
-        } else if (snapshot.hasError) {
-          return Text('Error: ${snapshot.error}');
-        } else {
-          return snapshot.data ?? Text('No data'); // Display the result
-        }
+  _ProfilePageState createState() => _ProfilePageState();
+}
+class _ProfilePageState extends State<ProfilePage> {
+
+  String? Name;
+  String? profilePictureUrl;
+  bool isLoading = true;
+  final TextEditingController _urlController = TextEditingController();
+  final TextEditingController _nameController = TextEditingController();
+
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchProfilePicture();
+    _fetchName();
+  }
+
+  @override
+  void dispose() {
+    _urlController.dispose();
+    _nameController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _fetchProfilePicture() async {
+    try {
+      var user = await FirebaseUserDatabase().getCurrentUser();
+      final String url = await user.getProfileImageUrl();
+      setState(() {
+        profilePictureUrl = url;
+        isLoading = false;
+      });
+    } catch (e) {
+      setState(() {
+        isLoading = false;
+      });
+    }
+  }
+
+  Future<void> _fetchName() async {
+    try {
+      var user = await FirebaseUserDatabase().getCurrentUser();
+      final String name = await user.getName();
+      setState(() {
+        Name = name;
+        isLoading = false;
+      });
+    } catch (e) {
+      setState(() {
+        isLoading = false;
+      });
+    }
+  }
+
+  Future<void> _updateProfilePicture(String newUrl) async {
+    try {
+      setState(() {
+        isLoading = true;
+      });
+      var user = await FirebaseUserDatabase().getCurrentUser();
+      user.setProfileImageUrl(newUrl);
+      setState(() {
+        profilePictureUrl = newUrl;
+        isLoading = false;
+      });
+    } catch (e) {
+      setState(() {
+        isLoading = false;
+      });
+    }
+  }
+
+  Future<void> _updateName(String newName) async {
+    try {
+      setState(() {
+        isLoading = true;
+      });
+      var user = await FirebaseUserDatabase().getCurrentUser();
+      user.setName(newName);
+      setState(() {
+        Name = newName;
+        isLoading = false;
+      });
+    } catch (e) {
+      setState(() {
+        isLoading = false;
+      });
+    }
+  }
+
+  void _editProfilePicture() {
+    _urlController.text = profilePictureUrl ?? '';
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Edit Profile Picture'),
+          content: TextField(
+            controller: _urlController,
+            decoration: InputDecoration(
+              labelText: 'Image URL',
+              suffixIcon: IconButton(
+                icon: const Icon(Icons.clear),
+                onPressed: () {
+                  _urlController.clear();
+                },
+              ),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop(); // Close the dialog.
+              },
+              child: const Text('Cancel'),
+            ),
+            TextButton(
+              onPressed: () {
+                final newUrl = _urlController.text;
+                if (newUrl.isNotEmpty) {
+                  _updateProfilePicture(newUrl); // Update profile picture URL in the database.
+                }
+                Navigator.of(context).pop();
+              },
+              child: const Text('Save'),
+            ),
+          ],
+        );
       },
     );
   }
-}
 
-Future<Text> getName() async {
-  var user = await FirebaseUserDatabase().getCurrentUser();
-  String name = await user.getName();
-  return Text(
-    '$name',
-    style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.bold),
-
-  );
-}
-
-class ProfilePage extends StatelessWidget {
-  const ProfilePage({super.key});
+  void _editName() {
+    _nameController.text = Name ?? '';
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Edit Name'),
+          content: TextField(
+            controller: _nameController,
+            decoration: InputDecoration(
+              labelText: 'Username',
+              suffixIcon: IconButton(
+                icon: const Icon(Icons.clear),
+                onPressed: () {
+                  _nameController.clear();
+                },
+              ),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop(); // Close the dialog.
+              },
+              child: const Text('Cancel'),
+            ),
+            TextButton(
+              onPressed: () {
+                final newName = _nameController.text;
+                if (newName.isNotEmpty) {
+                  _updateName(newName); // Update profile picture URL in the database.
+                }
+                Navigator.of(context).pop();
+              },
+              child: const Text('Save'),
+            ),
+          ],
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -76,9 +221,49 @@ class ProfilePage extends StatelessWidget {
           child: Column(
             children: [
               SizedBox(height: 60,),
-              CircleAvatar(radius: 65,),
               Center(
-                  child: AsyncTextWidget()),
+                child: isLoading
+                    ? const CircularProgressIndicator()
+                    : Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    ClipOval(
+                      child: Image.network(
+                        profilePictureUrl ?? 'https://icon-library.com/images/profile-png-icon/profile-png-icon-1.jpg',
+                        width: 120,
+                        height: 120,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) {
+                          return const Icon(
+                            Icons.error,
+                            size: 120,
+                          );
+                        },
+                        loadingBuilder: (context, child, loadingProgress) {
+                          if (loadingProgress == null) {
+                            return child;
+                          }
+                          return const CircularProgressIndicator();
+                        },
+                      ),
+                    ),
+                    Center(
+                        child: Text(
+                          '$Name'
+                        )
+                    ),
+                    const SizedBox(height: 20),
+                    ElevatedButton(
+                      onPressed: _editProfilePicture,
+                      child: const Text('Edit Profile Picture'),
+                    ),
+                    ElevatedButton(
+                      onPressed: _editName,
+                      child: const Text('Edit Name'),
+                    )
+                  ],
+                ),
+              ),
             ],
           ),
         ),
@@ -143,3 +328,4 @@ class ProfilePage extends StatelessWidget {
     );
   }
 }
+
