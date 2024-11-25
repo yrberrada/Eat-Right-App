@@ -87,7 +87,7 @@ class FirebaseCurrentUser implements IUser {
 
     // If the user does not have a profile picture, assign it to the default one.
     if(imageUrl == null) {
-      setProfileImageUrl('');
+      setProfileImageUrl("https://icon-library.com/images/profile-png-icon/profile-png-icon-1.jpg");
       return getProfileImageUrl();
     }
 
