@@ -8,6 +8,8 @@ import 'View/RecipePageNavBarView.dart';
 import 'package:provider/provider.dart';
 import 'ViewModel/image_picker_viewmodel.dart';
 import 'View/CameraView.dart';
+import 'View/journal_page.dart';
+import 'ViewModel/journal_view_model.dart';
 
 void main() async {
   runApp(const MyApp());
@@ -18,12 +20,15 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Wrap MyApp with ChangeNotifierProvider
     return ChangeNotifierProvider(
-      create: (context) => ImagePickerViewModel(), // Provide the ImagePickerViewModel
-      child: const MaterialApp(
-        debugShowCheckedModeBanner: false,
-        home: FirebaseDbFutureBuilder(homePage: AuthView(nextPage: HomePage())),
+      // Add JournalViewModel here, so it's available app-wide
+      create: (context) => JournalViewModel(),
+      child: ChangeNotifierProvider(
+        create: (context) => ImagePickerViewModel(),
+        child: const MaterialApp(
+          debugShowCheckedModeBanner: false,
+          home: FirebaseDbFutureBuilder(homePage: AuthView(nextPage: HomePage())),
+        ),
       ),
     );
   }
@@ -38,7 +43,6 @@ class HomePage extends StatelessWidget {
     return HomePageView();
   }
 }
-
 
 
 class ProfilePage extends StatefulWidget {
