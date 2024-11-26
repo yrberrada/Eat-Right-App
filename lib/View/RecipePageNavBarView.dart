@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hot_dogs/main.dart';
+import 'package:hot_dogs/View/ProfilePageView.dart';
 import 'package:hot_dogs/View/RecipePageView.dart';
 import 'package:hot_dogs/View/MealPlanPageView.dart';
 
