@@ -4,7 +4,12 @@ import 'package:hot_dogs/Model/FirebaseUserDatabase.dart';
 import 'package:hot_dogs/View/MealPlanPageView.dart';
 import 'package:hot_dogs/View/MealPlanCalanderView.dart';
 import 'package:hot_dogs/View/RecipePageNavBarView.dart';
+import 'package:hot_dogs/Model/ApiSearchModel.dart';
+import 'package:hot_dogs/Model/ApiSearchTypesModel.dart';
+import 'package:hot_dogs/View/RecipeListCardView.dart';
 import 'package:hot_dogs/main.dart';
+
+import '../Model/RecipeModel.dart';
 
 
 class AsyncTextWidget extends StatelessWidget {
@@ -25,6 +30,7 @@ class AsyncTextWidget extends StatelessWidget {
   }
 }
 
+
 Future<Text> getName() async {
   var user = await FirebaseUserDatabase().getCurrentUser();
   String name = await user.getName();
@@ -43,6 +49,7 @@ class HomePageView extends StatefulWidget {
 
 class _HomePageViewState extends State<HomePageView> {
 
+  List<Recipe> _recipes = []; // Initialize an empty list for recipes
   List<String> quotes = ['Health is not about the weight you lose, but about the life you gain!', 'A healthy outside starts from the inside', 'Wellness is the key to a rich, fulfilling life', 'Remember to eat well!', 'The greatest wealth is health'];
   String quote = '';
 
@@ -50,177 +57,152 @@ class _HomePageViewState extends State<HomePageView> {
   void initState() {
     super.initState();
     getName();
+    fetchRecipes();
     quotes.shuffle();
     quote = quotes[0];
   }
 
+  void fetchRecipes() async {
+
+    var recipes = await ApiSearchModel().apiSearch(ApiSearchType.ByLetter, null, 'c', null);
+    setState(() {
+      _recipes = recipes;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            children: [
-              Padding(
-                  padding: EdgeInsets.all(16.0),
-                  child:
-                  AsyncTextWidget()
-              ),
-              const SizedBox(height: 10),
-              Container(
-                padding: const EdgeInsets.all(24.0),
-                decoration: BoxDecoration(
-                  color: Colors.green[100],
-                  border: Border.all(color: Colors.black, width: 4),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Column(
-                  children:[
-                    const Text(
-                      "Recipe of the day:",
-                      style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 5),
-                    const Text(
-                      "This is an example of a recipe:\n"
-                          "Ingredients: \n"
-                          "- mushrooms\n"
-                          "- butter\n"
-                          "- pancakes\n"
-                          "- chocolate\n"
-                          "- fresh meat\n"
-                          "Cooking time: 1 hour\n"
-                          "Tips: Let it cool down after cooking is done.\n",
-                      style: TextStyle(fontSize: 20),
-                    ),
-                    Image.network(
-                      'https://www.tasteofhome.com/wp-content/uploads/2021/01/tasty-butter-chicken-curry-dish-from-indian-cuisine-1277362334.jpg?w=1200',
-                      width: double.infinity,
-                      fit: BoxFit.cover,
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 10),
-              Container(
-                padding: const EdgeInsets.all(24.0),
-                decoration: BoxDecoration(
-                  color: Colors.green[100],
-                  border: Border.all(color: Colors.black, width: 4),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: const Column(
-                  children:[
-                    Text(
-                      "Calories left to eat today: \n500",
-                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.all(24.0),
-                decoration: BoxDecoration(
-                  color: Colors.green[100],
-                  border: Border.all(color: Colors.black, width: 4),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Row(
+    if(_recipes.isNotEmpty) {
+      return Scaffold(
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              children: [
+                SizedBox(height: 20,),
+                Row(
                   children: [
-                    InkWell(
-                        child: Text('Meal PLan'),
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (context) => TheMealPlanPage()),
-                          );
-                        }
-                    )
+                Padding(
+                    padding: EdgeInsets.all(16.0),
+                    child:
+                    AsyncTextWidget()
+                ),
+                ]
+                ),
+                const SizedBox(height: 10),
+                Container(
+                  decoration: BoxDecoration(
+                    color: Colors.green[100],
+                    border: Border.all(color: Colors.black, width: 4),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 30),
+                            child: Text("Recipe of the Day:", style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black
+                            ),),
+                          )
+                        ],
+                      ),
+                      RecipeCard(recipe: _recipes[0]),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Container(
+                  padding: const EdgeInsets.all(16.0),
+                  decoration: BoxDecoration(
+                    color: Colors.green[100],
+                    border: Border.all(color: Colors.black, width: 4),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: const Row(
+                    children: [ Column(
+                    children: [
+                      Text(
+                        "Calories left to eat today: \n500",
+                        style: TextStyle(
+                            fontSize: 20, fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
                   ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 10),
-              Container(
-                padding: const EdgeInsets.all(24.0),
-                decoration: BoxDecoration(
-                  color: Colors.green[100],
-                  border: Border.all(color: Colors.black, width: 4),
-                  borderRadius: BorderRadius.circular(8),
+                SizedBox(height: 10),
+                Container(
+                  padding: const EdgeInsets.all(24.0),
+                  decoration: BoxDecoration(
+                    color: Colors.green[100],
+                    border: Border.all(color: Colors.black, width: 4),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Row(
+                    children: [
+                      InkWell(
+                          child: Text('Meal PLan', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),),
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => TheMealPlanPage()),
+                            );
+                          }
+                      ),
+                      Spacer(),
+                      Icon(Icons.calendar_month_outlined)
+                    ],
+                  ),
                 ),
-                child: Column(
-                  children:[
-                    Text(
-                      "Quote of the day: \n"
-                          "$quote",
-                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                    ),
-                  ],
+                const SizedBox(height: 10),
+                Container(
+                  padding: const EdgeInsets.all(24.0),
+                  decoration: BoxDecoration(
+                    color: Colors.green[100],
+                    border: Border.all(color: Colors.black, width: 4),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child:
+                      Column(
+                        children: [
+                          Row(
+                            children: [
+                              Text(
+                                "Quote of the day:",
+                                style: TextStyle(
+                                    fontSize: 20, fontWeight: FontWeight.bold),
+                              ),
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              Column(children: [
+                                Text("$quote", style: TextStyle(fontSize: 16),),
+                              ],)
+                            ],
+                          )
+                        ],
+                      ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-      ), // Display the selected page
-
-      // Bottom Navigation Bar to switch between pages
-      bottomNavigationBar: BottomAppBar(
-        shape: const CircularNotchedRectangle(),
-        notchMargin: 6.0,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            IconButton(
-                icon: const Icon(Icons.home),
-                onPressed: () async {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => HomePage()),
-                  );
-                }
-            ),
-            IconButton(
-              icon: const Icon(Icons.search),
-              onPressed: () async {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => RecipePage()),
-                );
-              },
-            ),
-            IconButton(
-              icon: const Icon(Icons.camera_alt),
-              onPressed: () async {
-                print("Camera Button Pressed");
-
-                // Navigate to the CameraPage after permission is granted
-                // Navigator.push(
-                //   context,
-                //   MaterialPageRoute(builder: (context) => CameraPage()),
-                // );
-              },
-            ),
-            IconButton(
-                icon: const Icon(Icons.person),
-                onPressed: () async {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => ProfilePage()),
-                  );
-                }
-            ),
-            IconButton(
-                icon: const Icon(Icons.list),
-                onPressed: () async {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => MealPlanPage()),
-                  );
-                }
-            ),
-          ],
-        ),
-      ),
-    );
+        ), // Display the selected page
+      );
+    }
+    else {
+      return const Padding(
+          padding: const EdgeInsets.all(50.00),
+          child: Center (
+            child: CircularProgressIndicator(),
+          )
+      );
+    }
   }
 }
