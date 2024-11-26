@@ -5,6 +5,7 @@ import 'package:hot_dogs/View/HomePageView.dart';
 import 'package:hot_dogs/View/MealPlanPageView.dart';
 import 'package:hot_dogs/View/AuthView.dart';
 import 'package:hot_dogs/View/FirebaseDbFutureBuilder.dart';
+import 'package:hot_dogs/View/PageChangerControllerView.dart';
 import 'View/RecipePageNavBarView.dart';
 
 
@@ -30,7 +31,7 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return HomePageView();
+    return PageChangecontrollerView();
   }
 }
 

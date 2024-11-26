@@ -159,46 +159,6 @@ class _TheMealPlanPageState extends State<TheMealPlanPage> {
           ),
         ],
       ),
-      bottomNavigationBar: BottomAppBar(
-        shape: const CircularNotchedRectangle(),
-        notchMargin: 6.0,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            IconButton(
-                icon: const Icon(Icons.home),
-                onPressed: () async {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => HomePage()),
-                  );
-                }),
-            IconButton(
-              icon: const Icon(Icons.search),
-              onPressed: () async {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => RecipePage()),
-                );
-              },
-            ),
-            IconButton(
-              icon: const Icon(Icons.camera_alt),
-              onPressed: () async {
-                print("Camera Button Pressed");
-              },
-            ),
-            IconButton(
-                icon: const Icon(Icons.person),
-                onPressed: () async {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => ProfilePage()),
-                  );
-                }),
-          ],
-        ),
-      ),
     );
   }
 }
