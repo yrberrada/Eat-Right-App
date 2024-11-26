@@ -245,7 +245,11 @@ class _HomePageViewState extends State<HomePageView> {
                     style: TextStyle(fontSize: 16),
                     softWrap: true, // Ensure text wraps properly
                   ),
-// Journal Entry TextField
+                  ],
+                ),
+          ),
+                const SizedBox(height: 10),
+            // Journal Entry TextField
               Container(
                 padding: const EdgeInsets.all(24.0),
                 decoration: BoxDecoration(
@@ -289,7 +293,7 @@ class _HomePageViewState extends State<HomePageView> {
                 ),
               ),
 
-              const SizedBox(height: 20),
+              const SizedBox(height: 10),
 
               // Display saved journal entries
               Container(
@@ -348,16 +352,13 @@ class _HomePageViewState extends State<HomePageView> {
               ),
             ],
 
-
-
                   ),
                 )
-              ],
+
             ),
 
-          ),
-        ),
-      );
+          );
+
     }
     else {
       return const Padding(
