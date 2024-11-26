@@ -5,7 +5,9 @@ import 'package:hot_dogs/View/MealPlanPageView.dart';
 import 'package:hot_dogs/View/AuthView.dart';
 import 'package:hot_dogs/View/FirebaseDbFutureBuilder.dart';
 import 'View/RecipePageNavBarView.dart';
-
+import 'package:provider/provider.dart';
+import 'ViewModel/image_picker_viewmodel.dart';
+import 'View/CameraView.dart';
 
 void main() async {
   runApp(const MyApp());
@@ -16,9 +18,13 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: FirebaseDbFutureBuilder(homePage: AuthView(nextPage: HomePage())),
+    // Wrap MyApp with ChangeNotifierProvider
+    return ChangeNotifierProvider(
+      create: (context) => ImagePickerViewModel(), // Provide the ImagePickerViewModel
+      child: const MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: FirebaseDbFutureBuilder(homePage: AuthView(nextPage: HomePage())),
+      ),
     );
   }
 }
@@ -297,11 +303,11 @@ class _ProfilePageState extends State<ProfilePage> {
               onPressed: () async {
                 print("Camera Button Pressed");
 
-                // Navigate to the CameraPage after permission is granted
-                // Navigator.push(
-                //   context,
-                //   MaterialPageRoute(builder: (context) => CameraPage()),
-                // );
+                // Navigate to the CameraPage
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => CameraView()), // Make sure to use the CameraView widget
+                );
               },
             ),
             IconButton(

@@ -5,6 +5,9 @@ import 'package:hot_dogs/View/MealPlanPageView.dart';
 import 'package:hot_dogs/View/MealPlanCalanderView.dart';
 import 'package:hot_dogs/View/RecipePageNavBarView.dart';
 import 'package:hot_dogs/main.dart';
+import '../ViewModel/image_picker_viewmodel.dart';
+import 'package:provider/provider.dart';
+import 'CameraView.dart';
 
 
 class AsyncTextWidget extends StatelessWidget {
@@ -190,16 +193,15 @@ class _HomePageViewState extends State<HomePageView> {
             ),
             IconButton(
               icon: const Icon(Icons.camera_alt),
-              onPressed: () async {
-                print("Camera Button Pressed");
-
-                // Navigate to the CameraPage after permission is granted
-                // Navigator.push(
-                //   context,
-                //   MaterialPageRoute(builder: (context) => CameraPage()),
-                // );
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => CameraView()),
+                );
               },
             ),
+
+
             IconButton(
                 icon: const Icon(Icons.person),
                 onPressed: () async {
