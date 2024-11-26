@@ -7,6 +7,7 @@ import 'package:hot_dogs/View/RecipePageNavBarView.dart';
 import 'package:hot_dogs/View/ProfilePageView.dart';
 import 'package:hot_dogs/View/MealPlanPageView.dart';
 import 'package:hot_dogs/View/RecipePageView.dart';
+import 'package:hot_dogs/weight_tracker.dart';
 
 class PageChangecontrollerView extends StatefulWidget {
 
@@ -25,7 +26,8 @@ class _PageChangeControllerState extends State<PageChangecontrollerView> {
     RecipePageView(),
     ErrorPage("_errorMessage"),
     ProfilePage(),
-    MealPlanPage()
+    MealPlanPage(),
+    WeightTrackerScreen(),
   ];
 
   @override
@@ -41,7 +43,8 @@ class _PageChangeControllerState extends State<PageChangecontrollerView> {
           Icon(Icons.search, size: 26, color: Colors.white,),
           Icon(Icons.camera_alt, size: 26, color: Colors.white,),
           Icon(Icons.person, size: 26, color: Colors.white,),
-          Icon(Icons.list, size: 26, color: Colors.white,)
+          Icon(Icons.list, size: 26, color: Colors.white,),
+          Icon(Icons.accessibility, size: 26, color: Colors.white,),
         ],
         onTap: (index) {
           setState(() {
