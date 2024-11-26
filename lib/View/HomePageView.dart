@@ -224,33 +224,27 @@ class _HomePageViewState extends State<HomePageView> {
                 const SizedBox(height: 10),
                 Container(
                   padding: const EdgeInsets.all(24.0),
+                  constraints: const BoxConstraints(
+                    minWidth: 1000, // Minimum height for the container
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.green[100],
                     border: Border.all(color: Colors.black, width: 4),
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child:
-                      Column(
-                        children: [
-                          Row(
-                            children: [
-                              Text(
-                                "Quote of the day:",
-                                style: TextStyle(
-                                    fontSize: 20, fontWeight: FontWeight.bold),
-                              ),
-                            ],
-                          ),
-                          Row(
-                            children: [
-                              Column(children: [
-                                Text("$quote", style: TextStyle(fontSize: 16),),
-                              ],)
-                            ],
-                          )
-                        ],
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start, // Align content to the left
+                    children: [
+                      const Text(
+                        "Quote of the day:",
+                        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                       ),
-                ),
+                  const SizedBox(height: 8), // Add spacing between title and quote
+                  Text(
+                    "$quote",
+                    style: TextStyle(fontSize: 16),
+                    softWrap: true, // Ensure text wraps properly
+                  ),
 // Journal Entry TextField
               Container(
                 padding: const EdgeInsets.all(24.0),
@@ -353,9 +347,16 @@ class _HomePageViewState extends State<HomePageView> {
                 ),
               ),
             ],
+
+
+
+                  ),
+                )
+              ],
+            ),
+
           ),
         ),
-      )
       );
     }
     else {
