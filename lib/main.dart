@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hot_dogs/weight_tracker.dart';
 import 'package:hot_dogs/Model/FirebaseUserDatabase.dart';
 import 'package:hot_dogs/View/HomePageView.dart';
 import 'package:hot_dogs/View/MealPlanPageView.dart';
@@ -33,8 +34,6 @@ class HomePage extends StatelessWidget {
     return PageChangecontrollerView();
   }
 }
-
-
 
 class ProfilePage extends StatefulWidget {
   @override
@@ -323,10 +322,18 @@ class _ProfilePageState extends State<ProfilePage> {
                   );
                 }
             ),
+            IconButton(
+                icon: const Icon(Icons.accessibility),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => WeightTrackerScreen()),
+                  );
+                }
+            ),
           ],
         ),
       ),
     );
   }
 }
-
