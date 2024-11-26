@@ -357,8 +357,6 @@ class _HomePageViewState extends State<HomePageView> {
         ),
       )
       );
-
-
     }
     else {
       return const Padding(
@@ -369,6 +367,7 @@ class _HomePageViewState extends State<HomePageView> {
       );
     }
   }
+}
 
 
 
