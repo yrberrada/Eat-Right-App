@@ -80,17 +80,20 @@ class RecipePageState extends State<RecipePageView> {
   }
 
   Widget searchBarWidget() {
-    return SizedBox(
-      width: MediaQuery.sizeOf(context).width * .8,
-      child: TextField(
-        onSubmitted: (value) {
-          searchRecipes(value);
-        },
-        decoration: const InputDecoration(
-          border: OutlineInputBorder(),
-          hintText: "Search..."
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 20),
+        child: SizedBox(
+          width: MediaQuery.sizeOf(context).width * .8,
+          child: TextField(
+            onSubmitted: (value) {
+              searchRecipes(value);
+            },
+          decoration: const InputDecoration(
+            border: OutlineInputBorder(),
+            hintText: "Search..."
+          ),
         ),
-      ),
+      )
     );
   }
 
