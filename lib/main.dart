@@ -4,6 +4,7 @@ import 'package:hot_dogs/View/RecipePageView.dart';
 import 'package:hot_dogs/ViewModel/RecipeViewModel.dart';
 import 'package:hot_dogs/meal_plan_page.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:hot_dogs/weight_tracker.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'dart:collection';
 
@@ -197,6 +198,15 @@ class HomePage extends StatelessWidget {
                   );
                 }
             ),
+            IconButton(
+                icon: const Icon(Icons.accessibility),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => WeightTrackerScreen()),
+                  );
+                }
+            )
           ],
         ),
       ),
@@ -266,6 +276,15 @@ class RecipePage extends StatelessWidget {
                   );
                 }
             ),
+            IconButton(
+                icon: const Icon(Icons.accessibility),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => WeightTrackerScreen()),
+                  );
+                }
+            )
           ],
         ),
       ),
@@ -345,6 +364,15 @@ class ProfilePage extends StatelessWidget {
                   );
                 }
             ),
+            IconButton(
+                icon: const Icon(Icons.accessibility),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => WeightTrackerScreen()),
+                  );
+                }
+            )
           ],
         ),
       ),
@@ -423,6 +451,15 @@ class TheRecipePage extends StatelessWidget {
                   );
                 }
             ),
+            IconButton(
+                icon: const Icon(Icons.accessibility),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => WeightTrackerScreen()),
+                  );
+                }
+            )
           ],
         ),
       ),
@@ -621,6 +658,15 @@ class _TheMealPlanPageState extends State<TheMealPlanPage> {
                     MaterialPageRoute(builder: (context) => ProfilePage()),
                   );
                 }),
+            IconButton(
+                icon: const Icon(Icons.accessibility),
+                onPressed: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => WeightTrackerScreen()),
+                  );
+                }
+            )
           ],
         ),
       ),
