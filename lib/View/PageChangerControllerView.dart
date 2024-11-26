@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
+import 'package:hot_dogs/View/CameraView.dart';
 import 'package:hot_dogs/View/ErrorPageView.dart';
 
 import 'package:hot_dogs/View/HomePageView.dart';
@@ -23,7 +24,7 @@ class _PageChangeControllerState extends State<PageChangecontrollerView> {
   final List<Widget> _View = [
     HomePageView(),
     RecipePageView(),
-    ErrorPage("_errorMessage"),
+    CameraView(),
     ProfilePage(),
     MealPlanPage()
   ];
