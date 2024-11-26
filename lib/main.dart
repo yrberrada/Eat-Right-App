@@ -14,7 +14,7 @@ import 'View/journal_page.dart';
 import 'ViewModel/journal_view_model.dart';
 import 'View/water_intake_page.dart';
 import 'ViewModel/water_intake_view_model.dart';
-
+import 'package:firebase_core/firebase_core.dart';
 void main() async {
   runApp(const MyApp());
 }
@@ -47,7 +47,7 @@ class HomePage extends StatelessWidget {
       body: PageChangecontrollerView(),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          // Navigate to Water Intake Tracker Page
+          // navigate to Water Intake Tracker Page
           Navigator.push(
             context,
             MaterialPageRoute(builder: (context) => const WaterIntakePage()),
@@ -59,3 +59,4 @@ class HomePage extends StatelessWidget {
     );
   }
 }
+//

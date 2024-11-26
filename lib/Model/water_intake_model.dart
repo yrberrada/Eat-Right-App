@@ -4,3 +4,4 @@ class WaterIntakeModel {
 
   WaterIntakeModel({required this.dailyGoal, this.loggedIntake = 0});
 }
+//
